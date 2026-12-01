@@ -738,3 +738,72 @@ Each reviewer was a separate agent that made none of the work it reviewed, and e
 | D-14 | Optionally, a further method round on errata D10-1…D10-4 | the method stays a proposal either way |
 
 No actual blocker remains inside the authorized scope. The open items are the NOT VERIFIED properties above, which need these decisions or GEO-1.
+
+## 13. D-11 to D-14: results and independent reviews (under §0.5, 2026-12-01)
+
+This section was written on draft PR #14. The work is research only.
+- No package, app, experiment, runtime, Foldon contract, production dependency, artwork file or `ci.yml` was changed.
+- No server was started, and nothing is approved, adopted or promoted.
+
+Base: `main` @ `5886475d04db76f58105080f63d01426d2d72311`. PR #14 started from `97feb0e`. PR #11 @ `616b0cf` is untouched.
+
+### 13.1 Commit order per track
+
+| Track | Commits, in order |
+|---|---|
+| Decisions | `28da402` §0.5 and the AGENTS.md summary |
+| D-14 | `39714d3`: the asymmetric P1 path disabled (`p1_conformance` → `disabled`, the two other functions raise); the D10-1 regression test replaces the invalid asymmetric-bound test (count stays 13; it fails on the previous code with both misleading verdicts); method §16.2 (limitations D10-2, D10-3, D10-7, D10-8; historical vs current read-outs); M3.1 evidence kept as history (regeneration identical except the script hash) |
+| D-11/D-13 contract | `a55fab0` v1.0 → review → `0b2a441` v1.1 → re-review → `ce3330b` **freeze v1.1** → test author's interface gaps → `3cfa54e` v1.2 → re-review (NO, then YES) → `9e34106` **freeze v1.2** |
+| D-13 M3 | `d7345fb` **red** (102 tests; 16 implementation-independent pass, 86 fail) → `072e65b` **green** (separate implementation agent; 102/102 on the first run) → `993e8fa` evidence → final review → `95a201c` v1.3 errata E1–E6 → re-review → `c520b1d` **freeze v1.3** → `15d621b` red2 (120 tests; 20 fail) → `4f43038` **green2** (the one bounded revision, +30/−17) → final re-check → `51084e9` test-only closure (127 tests) |
+| Evidence and CI | `993e8fa` and `576535d` m3 evidence; `bde79c1` and `12c8fbb` Math lab count 92 → 219 and evidence (135 exact entries) |
+
+### 13.2 Independent reviews
+
+Each reviewer was a separate agent that made none of the work it reviewed, and recomputed with its own code. The test and oracle author and the implementation agent were separate from each other and from the contract author. Every verdict is a recommendation.
+
+| Review | Verdict | Key reproduced or found |
+|---|---|---|
+| M3 contract v1.0 | **GO WITH AMENDMENTS** (2 blockers, 5 majors, 11 minors, 1 nit) | Held: G1–G3, I1–I4, the dihedral formula and signs, X_e, T1, T2, T4, M1, χ, Lemma R, and every other §11 value. Blockers: Y4's "bent the same way" variant is open (r_pos = 4 L); the exact part held insertion-order-dependent O2 ids |
+| v1.1 targeted re-review | **GO WITH AMENDMENTS** → **YES** | one false sentence (generated compose inputs can exceed 256 sheets: a 300-gon prism) |
+| v1.2 interface re-review | **NO** → **YES** | empty chain missing from §8, a test helper missed compact JSON, two version labels |
+| M3 implementation (`072e65b`) | **PASS WITH FINDINGS** | 0 mismatches on 105 fixtures and about 14,000 fuzz cases; Node BigInt engine byte-identical on 1,463 cases; 51/58 mutants killed; coverage 99.1 %. Found: 3 implementation defects (plan duplicates, duplicate-seam order, an exception on an invalid sheet), 2 contract ambiguities (dihedrals on open seams, the unjudged rotation), 7 test gaps, a wrong timing figure in a commit message |
+| v1.3 errata re-review | **NO** → fixed → frozen | E1 changes how open-seam dihedrals are compared; the oracle still applied the v1.2 rule |
+| Re-check of `4f43038` | **PASS WITH FINDINGS** | findings 1–6 and 8 resolved; 75/81 mutants killed; coverage 99.6 %; 5 test gaps and 2 unexecuted lines |
+| Final re-check (`12c8fbb`) | **PASS** | 80/81 mutants killed (the survivor is equivalent); coverage 99.9 % (only an unreachable line uncovered); 135 evidence cases agree with the reviewer's engine |
+
+### 13.3 Outcome
+
+| Item | Verdict | Evidence and limits |
+|---|---|---|
+| D-14 | **done** | asymmetric P1 path disabled with a regression test; limitations and historical status recorded (method §16.2); no metric, threshold or artwork change |
+| Stable boundary identity (D-11 (a)) | **PASS** | the D-8 ordinal-id counterexample (contract §3.1); exact interval ids by parent edge and rational parameters; lineage, stale and invalid ids; invariance under insertion order and reindexing |
+| Whole-chain seams and orientation (D-11 (b)) | **PASS** | exact S-1/S-2; differing subdivisions rejected; equal-length differently bent chains open (2√2 L, 4 L); signed dihedral by the repository convention (convex −90°, concave +73.74°, flat 0); mirrored chains and improper rotations rejected |
+| Closure (D-11 (c)) | **PASS** | tree-derived placements; r_pos over every vertex pair and r_rot of the cycle product; cube corner, tube self-seam, the hinge case (r_pos 0, r_rot 30°); the tetrahedral corner is not representable on integer sheets (contract §5.8) |
+| Edge semantics (D-11 (d)) | **PASS** | crease / seam / free / dissolved tessellation; local dissolvability is necessary, not sufficient (the flat frame Y6; H5 at 286.26°); no welding |
+| O1 → O2 composition (D-12, D-13) | **PASS, as a limited exact special case** | general O1 faces cannot be O2 sheets (G1: F1's equilateral faces have irrational area); admitted are parallel closed bands whose faces have an exact integer M3 chart, with O2 creases inside, on-path rings dissolved (Lemma R) and off-path rings as seams. Tilted chains rejected |
+| Exact cross-engine (P3D-6) | **PASS for the compared inputs** | the final reviewer's Node v24 BigInt engine: interval ids and the step 3–6 codes on 1,476 cases. Floats and the E4–E6 codes were not compared |
+| Worst residual and timing | **measured only** | worst closed-seam round-off 3.5e-7 τ; 64-station zigzag (252 sheets, 500 seam segments) 222 ms, exponent 1.03, CPython 3.9.6 arm64, shared machine; no budget |
+| Collision, folding path, physical closure, thickness, support, aesthetics | **NOT VERIFIED; not claimed** | contract §5.7, §14 |
+
+### 13.4 CI
+
+- The Math lab job runs **219** laboratory tests (92 unchanged + 127 M3) and **13** diagnostic tests on CPython 3.9 and 3.12, then the exact-evidence check (now including m3). The counts changed from 92 + 13 because of the 127 M3 tests only. The diagnostics count stays 13: the D-14 regression test replaced the invalid test one for one.
+- **Failure detection, tested locally** on an archive copy outside the repository: a clean run exits 0, while a count mismatch (211), an injected failing test and an altered m3 digest each exit 1.
+- `ci.yml`, repository settings and branch protection are unchanged. The runs on the final head are listed in the PR description.
+
+### 13.5 Unchanged
+
+- B-2 v7 is **NOT APPROVED**; B (perched) stays the selected direction only. Artwork digests re-verified at this branch: B `55406933…4f74f`, v5 `888cf4a5…0942`, v7 `2f1dc0a7…9e77`, holdout `9a21e3b7…38fc`.
+- ART-D3c, Q1–Q6, ADR 0018 and ADR 0019, and the Phase 3 exit stay pending. D-11 resolves none of Q1, Q2 or Q4 for production.
+- O1 v1.1, O1 v2.2 and O2 v1.1 (contracts, modules, fixtures, tests, evidence) are byte-identical to `97feb0e`. No merge, M4, M5, O3 general attachment, Geometry V4, Phase 4, production adoption, object modelling, visual approval or Kanna Home work.
+
+### 13.6 Decisions the owner would need before M4 (recommendations, not decisions)
+
+| ID | Question | Why it matters |
+|---|---|---|
+| D-15 | Authorize M4 (O3 attach and identity, multi-host attachments, holes, advanced seam topology), with the same freeze-first discipline? | Everything D-9 deferred, and M3 §14's deferred cases (other exact charts, band nets as sheets, differing subdivisions, three-sheet edges), need it |
+| D-16 | Should a later milestone widen the exact chart class (any rational isometric chart, G3 (a)) or accept a declared float adapter with bands for non-admissible faces? | M3 rejects them; widening is a domain decision, not a bug fix |
+| D-17 | Is a Node or other second-engine comparison for floats wanted, or do exact-only P3D-6 checks stay the rule? | Floats are not compared today |
+
+No actual blocker remains inside the authorized scope.
+

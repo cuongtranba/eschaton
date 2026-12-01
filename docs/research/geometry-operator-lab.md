@@ -172,3 +172,11 @@ Dashed arrows are conditional: M1b feeds M3 only if M3 needs tilted rings.
 - **CI:** an independent "Math lab" job.
 
 Details and verdicts are in the laboratory [README](geometry-operator-lab/README.md) and in packet §12. **M3, M4 and M5 stay locked.**
+
+### 10.3 Status after D-11 to D-14 (2026-12-01)
+
+- **Authorization.** Owner decisions D-11 (the D-8 seams as laboratory research), D-12 (parallel sections first; tilted sections single bands only, no tilted chains), D-13 (M3 in the isolated laboratory with freeze-first TDD) and D-14 (no further form-method expansion), recorded in decision packet §0.5. Research execution only.
+- **M3: done in isolation.** Contract [`m3-seam-composition-contract.md`](geometry-operator-lab/m3-seam-composition-contract.md) v1.3 (frozen; reviewed before every freeze), tests first, an implementation by a separate agent, an independent final review and one bounded revision. Results are in the laboratory [README](geometry-operator-lab/README.md) and in packet §13.
+- **What M3 is.** A **limited exact special case**: O1 v1.1 parallel bands whose faces have an exact integer chart become O2 sheets joined by seams, with O2 creases inside them. General O1 faces cannot be O2 sheets (contract §2, G1). Tilted chains are rejected (D-12).
+- **M4 and M5 stay locked.** The D-9 topics (multi-host attachments, holes, advanced seam topology) and everything M3 defers (contract §14: other exact charts, band nets as sheets, differing subdivisions, three-sheet edges) need a new owner decision.
+

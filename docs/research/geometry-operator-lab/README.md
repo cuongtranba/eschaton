@@ -1,8 +1,8 @@
-# Geometry Operator Laboratory: M0–M1 (O1), M2 (O2), M1b (O1 v2) and D-8 seams
+# Geometry Operator Laboratory: M0–M1 (O1), M2 (O2), M1b (O1 v2), D-8 seams and M3 (seams and O1 + O2 composition)
 
 - Status: **research artefact.** Authorized by owner decisions D-1 (research direction only), D-3 (milestones M0 and M1 only, in isolation) and D-5 (committed reproducible scripts), recorded in [decision packet](../../review/art-1-raven-decision-packet.md) §0.3 on draft PR #14.
-- Later authorizations: D-6 (M2, O2), D-7 (O1 v2 for tilted sections, proposed label M1b), D-8 (seam research, design only) and the laboratory CI job, recorded in packet §0.4. Their results are in the sections below and in packet §12.
-- It is **not** a production API, a Foldon contract change, Geometry V4, object implementation or a visual approval. Nothing in `packages/`, `apps/` or `experiments/` imports these files, and no server or web UI exists. O3, M3, M4 and M5 are not started.
+- Later authorizations: D-6 (M2, O2), D-7 (O1 v2 for tilted sections, proposed label M1b), D-8 (seam research, design only) and the laboratory CI job, recorded in packet §0.4. Their results are in the sections below and in packet §12. D-11 (the D-8 seams as laboratory research), D-12 (parallel sections only, no tilted chains) and D-13 (M3 in isolation, freeze-first) are recorded in packet §0.5; the M3 results are below and in packet §13.
+- It is **not** a production API, a Foldon contract change, Geometry V4, object implementation or a visual approval. Nothing in `packages/`, `apps/` or `experiments/` imports these files, and no server or web UI exists. O3, M4 and M5 are not started; M3 is done in isolation under D-13 (below).
 - Chosen path: `docs/research/geometry-operator-lab/`, next to the lab proposal [`../geometry-operator-lab.md`](../geometry-operator-lab.md). The form-method diagnostic scripts are separate, in [`docs/art/form-method-diagnostics/`](../../art/form-method-diagnostics/README.md).
 - Dependencies: Python 3 standard library only. Every result here was produced with **CPython 3.9.6 on macOS arm64**.
 
@@ -32,7 +32,8 @@
 | [`m2-o2-contract.md`](m2-o2-contract.md), `o2.py`, `oracles_o2.py`, `m2-fixtures.json`, `test_o2.py` | M2: the frozen O2 contract v1.1, the implementation, independent oracles, fixtures and 41 tests |
 | [`m1b-o1v2-contract.md`](m1b-o1v2-contract.md), `o1v2.py`, `oracles_o1v2.py`, `m1b-fixtures.json`, `test_o1v2.py` | M1b: the frozen O1 v2 contract v2.2, the implementation, independent oracles, fixtures and 23 tests |
 | `run_evidence_lab2.py`, `check_exact_evidence.py` | M2 and M1b evidence (exact, float and timing sections apart); the exact-evidence check used by CI |
-| [`d8-modular-seams.md`](d8-modular-seams.md) | D-8 seam research (design and mathematics only) |
+| [`d8-modular-seams.md`](d8-modular-seams.md) | D-8 seam research (design and mathematics only); superseded for M3 by the M3 contract §13 |
+| [`m3-seam-composition-contract.md`](m3-seam-composition-contract.md), `m3.py`, `oracles_m3.py`, `m3-fixtures.json`, `test_m3.py`, `run_evidence_m3.py` | M3: the frozen seam and composition contract v1.3, the implementation, independent oracles, fixtures, 127 tests and the evidence script |
 
 ## Reproduce (from the repository root)
 
@@ -162,15 +163,75 @@ PASS means the contract item held on every case listed, against its oracle. It i
 ## Independent CI (`.github/workflows/math-lab.yml`)
 
 - **What it runs.** A separate workflow, "Math lab", with path filters on this directory, the diagnostics and the workflow itself. It runs on CPython 3.9 and 3.12 on ubuntu-24.04, standard library only. Each job:
-  - runs `python -m unittest discover` on this directory (92 tests) and on the form-method diagnostics (13 tests), with `pipefail` and an exact count check;
-  - then runs `check_exact_evidence.py`, which recomputes the exact parts of `m1-`, `m2-` and `m1b-evidence.json` and compares them byte for byte.
+  - runs `python -m unittest discover` on this directory (**219 tests** since M3: the 92 earlier ones unchanged plus 127 M3 tests) and on the form-method diagnostics (13 tests), with `pipefail` and an exact count check;
+  - then runs `check_exact_evidence.py`, which recomputes the exact parts of `m1-`, `m2-`, `m1b-` and `m3-evidence.json` and compares them byte for byte.
 - **What it leaves alone.** `ci.yml` is unchanged. A separate file is used because a path filter on `ci.yml` would also skip the production checks.
 - **Failure detection, tested locally** on a copy in /tmp, with the same step scripts: an injected failing test, a count mismatch and an altered evidence digest each exit 1; the clean copy exits 0. No red artefact was committed.
 
 ## Reproduce (from the repository root), all tracks
 
 ```sh
-python3 -m unittest discover -s docs/research/geometry-operator-lab -p 'test_*.py'   # 92 tests, about 40 s
-python3 docs/research/geometry-operator-lab/check_exact_evidence.py                 # exact evidence, about 2 s
+python3 -m unittest discover -s docs/research/geometry-operator-lab -p 'test_*.py'   # 219 tests, about 45–65 s
+python3 docs/research/geometry-operator-lab/check_exact_evidence.py                 # exact evidence, about 5 s
 python3 docs/research/geometry-operator-lab/run_evidence_lab2.py                    # rewrites m2-/m1b-evidence.json (timing varies)
+python3 docs/research/geometry-operator-lab/run_evidence_m3.py                      # rewrites m3-evidence.json (timing varies), about 5 s
 ```
+
+## M3: seams and the O1 + O2 composition (D-11, D-12, D-13)
+
+### Chronology (freeze first, tests first)
+
+| Step | Commit | What |
+|---|---|---|
+| Contract v1.0 | `a55fab0` | draft before any M3 script: the O1 → O2 gap (G1–G3), stable identity, seams, closure, edge semantics, composition, fixtures, oracles |
+| Independent math review of v1.0 | — | **GO WITH AMENDMENTS** (2 blockers, 5 majors, 11 minors, 1 nit; contract §16). Blockers: Y4's "bent the same way" variant is open (r_pos = 4 L), and the exact part held order-dependent O2 ids |
+| Contract v1.1 | `0b2a441` | amendments; v1.0's literal backslashes before backticks removed (rendering only) |
+| Targeted re-review, **freeze v1.1** | `ce3330b` | one required sentence (generated compose inputs can exceed 256 sheets) and four nits; reviewer confirmed YES |
+| Red-test interface gaps → **v1.2**, **freeze** | `3cfa54e`, `9e34106` | the separate test author found that v1.1 fixed no output keys, `detail` fields, empty-chain code or input completions (no value contradicted); re-review NO (four mechanical items), then YES |
+| **Red** | `d7345fb` | `m3-fixtures.json`, `oracles_m3.py`, `test_m3.py` (102 tests), stub `m3.py`, by a **separate test and oracle author**: 16 implementation-independent pass, 86 fail (179 failure entries) (`evidence/m3-red.txt`) |
+| **Green** | `072e65b` | `m3.py` by a **separate implementation agent**: 102/102 on its first run (`evidence/m3-green.txt`) |
+| Evidence | `993e8fa` | `run_evidence_m3.py`, `evidence/m3-evidence.json`, `check_exact_evidence.py` extended. **Erratum:** that commit's message quotes a first timing run (626 ms, exponent 1.10); the committed file and later runs are authoritative (below) |
+| Independent final review | — | **PASS WITH FINDINGS**: 3 implementation defects, 2 contract ambiguities, 7 test gaps (mutation), 1 commit-message erratum |
+| **Contract v1.3** errata E1–E6, **freeze** | `95a201c`, `c520b1d` | stricter or total clauses only (contract §17); re-review NO on one claim (E1 changes how open-seam dihedrals are compared), fixed, then frozen |
+| Red2 | `15d621b` | 18 tests (120): 20 fail against the unchanged `m3.py` (12 erratum tests, 8 earlier tests through E1's `null` dihedrals) (`evidence/m3-red2.txt`) |
+| **Green2** (the one bounded revision) | `4f43038` | `m3.py` +30/−17 by the same implementation agent; 120/120 on the first revised run (`evidence/m3-green2.txt`) |
+| Final re-check | — | **PASS WITH FINDINGS**: no defect; 5 test gaps (mutants 65, 66, 70, 72, 80) and 2 unexecuted lines |
+| Test-only closure | `51084e9` | 7 tests (127); every targeted mutant now killed (checked on the reviewer's mutant copies); `m3.py`, oracle and contract unchanged |
+| CI and evidence | `bde79c1`, `12c8fbb` | Math lab count 92 → 219; evidence regenerated (135 exact entries; every earlier entry byte-identical) |
+
+### What M3 supports, exactly, and what it does not
+
+**Supported (a limited exact special case, contract v1.3 §7.4):**
+- O1 v1.1 **parallel** chains of closed bands whose every lateral face has an **exact integer M3 chart** (|N|² and |n|² perfect squares, integral chart coordinates; for example axis-direction faces with Pythagorean slant, h : c = 4 : 3). Each face, and each end cap on request, becomes one O2 sheet. On-path rings are dissolved exactly (Lemma R); off-path and mixed rings stay seams.
+- O2 v1.1 crease insertions inside those sheets, in chart coordinates, with crease angles; a crease at θ = 0 stays a crease.
+- Synthetic O2 sheet assemblies with declared multi-segment seams (`assemble`): stable interval ids and lineage, exact seam validation, tree-derived placements, positional and rotational residuals, cycle and self-seam closure, vertex totals, χ.
+
+**Rejected with a code, never approximated:** faces with no exact M3 chart (`chart-not-admissible`: v1.1 F1's equilateral faces, |N|² = 2, and faces with an integer chart that is not the M3 chart); tilted planes and chains (`operator-rejected`, O1 `unsupported-plane`, D-12); caps and wedges (`unsupported-topology`); differing subdivisions (`count-mismatch`, `length-mismatch`); reused intervals (`boundary-reused`); mirrored chains and improper placements (`chain-order`, `improper-rotation`).
+
+**Not verified, not claimed:** collision, a folding path, physical seam closure, thickness, contact, support or bond behaviour, any visual reading. A `closed` verdict is a static check of one declared target pose. Band nets are never sheets. Welding is never done (except the exact on-path dissolution).
+
+### Verdicts (final, at `12c8fbb`)
+
+| Item | Verdict | Evidence |
+|---|---|---|
+| Fixtures Y1–Y9, H1–H8 and every §12.3 control | **PASS** | 127 tests; closed forms from contract §11 checked by oracle CF and by the implementation: Y2 (c) √2 L / 90°, Y3 (b) 4 sin 5° L / 10°, Y4 (a) 2√2 L (tree seam), Y4 (c) 4 L, Y5 r_pos 0 / r_rot 30°, H2 −68.8998°, −126.8699°, −53.1301°, 208.0725°, 331.9275°, H3 +73.7398°, 483.8550°, H5 286.2602°, H6 (b) 12 sin 10° L / 20°, χ for every fixture |
+| Stable ids, lineage, stale vs invalid (Y1, P1) | **PASS** | the D-8 ordinal counterexample reproduced; ids identical across insertion orders and outline reindexing |
+| Whole-chain compatibility, orientation, dihedral sign | **PASS** | equal-length differently bent chains open (Y4); mirrored chain and improper rotation rejected; convex −90°, concave +73.74°, flat 0 |
+| Closure: tree vs cycle, self-seam, hinge freedom | **PASS** | cube corner, tube self-seam, the hinge case (r_pos 0 but r_rot 30°) |
+| On-path dissolution vs off-path seams (H3, H4, H5) | **PASS** | H4's exact part equals the single band's; H5's flat ±y ring seams are not locally dissolvable (286.2602°) |
+| Worst round-off residual of closed seams (g = 0) | **measured** | 3.5e-7 τ (H3); tubes up to k = 64: 1.6e-6 τ |
+| Independent final review | **PASS** (third round, at `12c8fbb`) | after PASS WITH FINDINGS twice; nothing open |
+| Independent fuzz (final reviewer's own engine) | **PASS** | all 135 evidence cases agree (codes, exact parts byte for byte, verdicts, residuals); earlier rounds: 126 fixture cases, 5000 corruptions, 1229 flat tilings, 600 compositions with 2400 plan variants, 1200 commuting orders, 4000 garbage inputs: 0 mismatches, 0 exceptions |
+| Mutation (final reviewer, 81 mutants: 58 first-round, 23 targeting the revision) | **80 killed, 1 survived** against the 127 tests | the survivor, mutant 57, is equivalent (`_canonical`'s start vertex cannot change any compose output). Earlier rounds: 51/58 at `072e65b`, 75/81 at `4f43038`; each survivor became a regression test |
+| Line coverage of `m3.py` (trace) | **99.9 %** (710 / 711) | the only uncovered line, 104 (`pts.reverse()` in `_canonical`), is unreachable because O2 rings are already counter-clockwise |
+| Exact cross-engine (P3D-6) | **PASS for the compared inputs** | the final reviewer's Node v24 BigInt engine: interval ids and the step 3–6 codes including E3 on 1,476 cases, byte-identical. E4–E6 codes and all floats were **not** compared |
+| Timing | **measured only** | CPython 3.9.6, macOS arm64, shared machine. Committed: zigzag chain of 64 stations (252 sheets, 500 seam segments) 222 ms, fitted exponent 1.03 (8–64 stations); k = 64 tube 92 ms. Other runs: 308 ms and 0.99; the reviewer measured 565–2552 ms under load 60–72. No budget |
+
+### Reproduce
+
+```sh
+python3 -m unittest docs/research/geometry-operator-lab/test_m3.py               # 127 tests, about 25–35 s
+python3 docs/research/geometry-operator-lab/run_evidence_m3.py                  # rewrites evidence/m3-evidence.json
+python3 docs/research/geometry-operator-lab/check_exact_evidence.py             # exact parts of m1, m2, m1b, m3
+```
+
