@@ -1,7 +1,7 @@
 """Recompute the EXACT parts of the committed laboratory evidence and compare them byte for byte.
 
 RESEARCH ARTEFACT ONLY (owner decisions D-3, D-6, D-7 and the laboratory CI job, decision packet
-section 0.4). It reads the committed evidence files and never writes them. Float measurements and
+section 0.4; M3 evidence under D-13, section 0.5). It reads the committed evidence files and never writes them. Float measurements and
 timing are not compared: they are platform-dependent and no cross-platform float agreement is claimed.
 The exact parts (digests, error codes, kinds, rationals) are compared on whatever interpreter and
 platform run this script, which is evidence of agreement for exactly those inputs.
@@ -66,6 +66,10 @@ def checks():
         import run_evidence_lab2 as lab2  # noqa: E402
         for fname, fn in (("m2-evidence.json", lab2.m2_exact), ("m1b-evidence.json", lab2.m1b_exact)):
             out.append((fname, fn(), load(os.path.join("evidence", fname))["exact"]))
+    m3_script = os.path.join(HERE, "run_evidence_m3.py")
+    if os.path.exists(m3_script):
+        import run_evidence_m3 as lab3  # noqa: E402
+        out.append(("m3-evidence.json", lab3.m3_exact(), load(os.path.join("evidence", "m3-evidence.json"))["exact"]))
     return out
 
 

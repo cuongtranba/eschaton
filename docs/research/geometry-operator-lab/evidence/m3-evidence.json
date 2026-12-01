@@ -1,0 +1,830 @@
+{
+ "artefact": "M3 evidence (D-11, D-12, D-13); research only, not a gate",
+ "contract": "m3-seam-composition-contract.md v1.2",
+ "exact": {
+  "H1": {
+   "chi": 2,
+   "digest": "f812576d1046d2a88e8ded57ee3c2540ec88f0a070f56203d5c799b35b3a89ab",
+   "edges": {
+    "creases": 0,
+    "free": 0,
+    "seam_pairs": 12
+   },
+   "seams": 12,
+   "sheets": 6
+  },
+  "H2": {
+   "chi": 2,
+   "digest": "84a64e5992e39196ecd7e25c6bea59128dac5ac3ee558432adddead47314ac62",
+   "edges": {
+    "creases": 0,
+    "free": 0,
+    "seam_pairs": 12
+   },
+   "seams": 12,
+   "sheets": 6
+  },
+  "H2prime": {
+   "chi": 0,
+   "digest": "a2d6b37d149c38e6fb0ed5de799a01e276f351012696d47fc32c150f5ab52c38",
+   "edges": {
+    "creases": 0,
+    "free": 8,
+    "seam_pairs": 4
+   },
+   "seams": 4,
+   "sheets": 4
+  },
+  "H3": {
+   "chi": 0,
+   "digest": "a3b9170dc7a6e864a94e09a9976bdce16028700890076725be1dc75baa59dfd3",
+   "edges": {
+    "creases": 0,
+    "free": 8,
+    "seam_pairs": 12
+   },
+   "seams": 12,
+   "sheets": 8
+  },
+  "H4": {
+   "chi": 0,
+   "digest": "ceb627a0a689e30a23f4d0754d090c0248a31b76fcf978c3ef7e1230015b3184",
+   "edges": {
+    "creases": 0,
+    "free": 8,
+    "seam_pairs": 4
+   },
+   "seams": 4,
+   "sheets": 4
+  },
+  "H5": {
+   "chi": 0,
+   "digest": "ce851ccc38e45b00389b4acb8d47b16fb54772378ff2e6533eeb2a1c2111864b",
+   "edges": {
+    "creases": 0,
+    "free": 8,
+    "seam_pairs": 12
+   },
+   "seams": 12,
+   "sheets": 8
+  },
+  "H6.a": {
+   "chi": 0,
+   "digest": "6f06ef6a2617686ff8d594ceac4f3e868bb38489978befd10470f7313052ff64",
+   "edges": {
+    "creases": 1,
+    "free": 10,
+    "seam_pairs": 4
+   },
+   "seams": 4,
+   "sheets": 4
+  },
+  "H6.b": {
+   "chi": 0,
+   "digest": "6f06ef6a2617686ff8d594ceac4f3e868bb38489978befd10470f7313052ff64",
+   "edges": {
+    "creases": 1,
+    "free": 10,
+    "seam_pairs": 4
+   },
+   "seams": 4,
+   "sheets": 4
+  },
+  "H7.first": {
+   "code": "count-mismatch"
+  },
+  "H7.second": {
+   "chi": 2,
+   "digest": "9be79c34adce865ae3cf95870b7f46a8551f080a11ad013e25f70d7c12354a15",
+   "edges": {
+    "creases": 4,
+    "free": 0,
+    "seam_pairs": 16
+   },
+   "seams": 12,
+   "sheets": 6
+  },
+  "H8.a": {
+   "code": "chart-not-admissible"
+  },
+  "H8.b": {
+   "code": "chart-not-admissible"
+  },
+  "H8.c": {
+   "cause": [
+    "o1",
+    "unsupported-plane"
+   ],
+   "code": "operator-rejected"
+  },
+  "H8.d": {
+   "code": "unsupported-topology"
+  },
+  "H8.e": {
+   "code": "unknown-sheet"
+  },
+  "H8.f": {
+   "cause": [
+    "o2",
+    "line-misses-panel"
+   ],
+   "code": "operator-rejected"
+  },
+  "H8.g": {
+   "code": "chart-not-admissible"
+  },
+  "Y1.never_current_union": {
+   "code": "stale-boundary-id"
+  },
+  "Y1.precedence_ii_stale_and_count": {
+   "code": "stale-boundary-id"
+  },
+  "Y1.stale_seam": {
+   "code": "stale-boundary-id"
+  },
+  "Y2.a": {
+   "chi": 1,
+   "digest": "694c7350e7060e68188854a475639e02f3a78a8694d57304aced8bd6c396b455",
+   "edges": {
+    "creases": 0,
+    "free": 3,
+    "seam_pairs": 3
+   },
+   "seams": 3,
+   "sheets": 3
+  },
+  "Y2.b": {
+   "chi": 1,
+   "digest": "694c7350e7060e68188854a475639e02f3a78a8694d57304aced8bd6c396b455",
+   "edges": {
+    "creases": 0,
+    "free": 3,
+    "seam_pairs": 3
+   },
+   "seams": 3,
+   "sheets": 3
+  },
+  "Y2.c": {
+   "chi": 1,
+   "digest": "694c7350e7060e68188854a475639e02f3a78a8694d57304aced8bd6c396b455",
+   "edges": {
+    "creases": 0,
+    "free": 3,
+    "seam_pairs": 3
+   },
+   "seams": 3,
+   "sheets": 3
+  },
+  "Y2.translated_1000L": {
+   "chi": 1,
+   "digest": "de7303119e04a5c66ab193ca3f62408fdeb3fedaa44c197c9cc66390d798f44e",
+   "edges": {
+    "creases": 0,
+    "free": 3,
+    "seam_pairs": 3
+   },
+   "seams": 3,
+   "sheets": 3
+  },
+  "Y3.a": {
+   "chi": 0,
+   "digest": "857195ca943489ad8f6d9b3ecfbbc362d5db9e8e335ac124efda50f985974c09",
+   "edges": {
+    "creases": 3,
+    "free": 8,
+    "seam_pairs": 1
+   },
+   "seams": 1,
+   "sheets": 1
+  },
+  "Y3.b": {
+   "chi": 0,
+   "digest": "857195ca943489ad8f6d9b3ecfbbc362d5db9e8e335ac124efda50f985974c09",
+   "edges": {
+    "creases": 3,
+    "free": 8,
+    "seam_pairs": 1
+   },
+   "seams": 1,
+   "sheets": 1
+  },
+  "Y4.a": {
+   "chi": 1,
+   "digest": "a23d2080bfc18b275f1b7bbe97bba2b423c6b73cdcca5f5f24c345bfe2590682",
+   "edges": {
+    "creases": 1,
+    "free": 6,
+    "seam_pairs": 2
+   },
+   "seams": 1,
+   "sheets": 2
+  },
+  "Y4.a_gap_closed": {
+   "chi": 1,
+   "digest": "62276ce1862be70490e9507073470832c8cb3acddbca213ada694b8f6cf8e559",
+   "edges": {
+    "creases": 1,
+    "free": 6,
+    "seam_pairs": 2
+   },
+   "seams": 1,
+   "sheets": 2
+  },
+  "Y4.a_gap_open": {
+   "chi": 1,
+   "digest": "ebad4fad00b2e3402e5ee994b6dd49c9ee901951b1c5fa1e95ce7afe6df150f3",
+   "edges": {
+    "creases": 1,
+    "free": 6,
+    "seam_pairs": 2
+   },
+   "seams": 1,
+   "sheets": 2
+  },
+  "Y4.b": {
+   "chi": 1,
+   "digest": "a23d2080bfc18b275f1b7bbe97bba2b423c6b73cdcca5f5f24c345bfe2590682",
+   "edges": {
+    "creases": 1,
+    "free": 6,
+    "seam_pairs": 2
+   },
+   "seams": 1,
+   "sheets": 2
+  },
+  "Y4.c": {
+   "chi": 1,
+   "digest": "35399815202cfe52dc77a0c4276a4cdb194cb8481ddcd95c44962d06373043f0",
+   "edges": {
+    "creases": 0,
+    "free": 4,
+    "seam_pairs": 2
+   },
+   "seams": 1,
+   "sheets": 2
+  },
+  "Y5": {
+   "chi": 1,
+   "digest": "694c7350e7060e68188854a475639e02f3a78a8694d57304aced8bd6c396b455",
+   "edges": {
+    "creases": 0,
+    "free": 3,
+    "seam_pairs": 3
+   },
+   "seams": 3,
+   "sheets": 3
+  },
+  "Y6": {
+   "chi": 0,
+   "digest": "085d6adec96ba3708e65cb7d9fb082ae7ad5f13385811df12371282f4ccc88ff",
+   "edges": {
+    "creases": 0,
+    "free": 8,
+    "seam_pairs": 4
+   },
+   "seams": 4,
+   "sheets": 4
+  },
+  "Y7.a": {
+   "code": "improper-rotation"
+  },
+  "Y7.b": {
+   "code": "chain-order"
+  },
+  "Y7.c": {
+   "chi": 1,
+   "digest": "694c7350e7060e68188854a475639e02f3a78a8694d57304aced8bd6c396b455",
+   "edges": {
+    "creases": 0,
+    "free": 3,
+    "seam_pairs": 3
+   },
+   "seams": 3,
+   "sheets": 3
+  },
+  "Y8.a": {
+   "code": "boundary-reused"
+  },
+  "Y8.b": {
+   "code": "boundary-reused"
+  },
+  "Y8.c": {
+   "code": "boundary-reused"
+  },
+  "Y8.d": {
+   "code": "chain-discontinuous"
+  },
+  "Y8.e": {
+   "code": "invalid-boundary-id"
+  },
+  "Y8.f": {
+   "code": "invalid-boundary-id"
+  },
+  "Y9.a": {
+   "code": "count-mismatch"
+  },
+  "Y9.b": {
+   "code": "length-mismatch"
+  },
+  "compose_controls.malformed_plan_caps": {
+   "code": "malformed-input"
+  },
+  "compose_controls.malformed_plan_not_object": {
+   "code": "malformed-input"
+  },
+  "compose_controls.o1_degenerate_interior_station": {
+   "cause": [
+    "o1",
+    "degenerate-interior-station"
+   ],
+   "code": "operator-rejected"
+  },
+  "compose_controls.o1_malformed_station": {
+   "cause": [
+    "o1",
+    "malformed-input"
+   ],
+   "code": "operator-rejected"
+  },
+  "compose_controls.o2_chart_out_of_bounds": {
+   "cause": [
+    "o2",
+    "out-of-bounds"
+   ],
+   "code": "operator-rejected"
+  },
+  "compose_controls.oob_plan_gap": {
+   "code": "out-of-bounds"
+  },
+  "compose_controls.precedence_malformed_plan_before_o1": {
+   "code": "malformed-input"
+  },
+  "compose_controls.precedence_oob_gap_before_o1": {
+   "code": "out-of-bounds"
+  },
+  "compose_controls.precedence_unsupported_topology_before_chart": {
+   "code": "unsupported-topology"
+  },
+  "compose_controls.precedence_v_tilted_and_not_admissible": {
+   "cause": [
+    "o1",
+    "unsupported-plane"
+   ],
+   "code": "operator-rejected"
+  },
+  "compose_controls.too_many_sheets_300_gon_prism": {
+   "code": "out-of-bounds"
+  },
+  "controls.angle_minus_180": {
+   "code": "angle-out-of-range"
+  },
+  "controls.angle_plus_180": {
+   "code": "angle-out-of-range"
+  },
+  "controls.boundary_reused_past_loop": {
+   "code": "boundary-reused"
+  },
+  "controls.boundary_reused_self_seam": {
+   "code": "boundary-reused"
+  },
+  "controls.boundary_reused_two_seams": {
+   "code": "boundary-reused"
+  },
+  "controls.chain_discontinuous": {
+   "code": "chain-discontinuous"
+  },
+  "controls.chain_order": {
+   "code": "chain-order"
+  },
+  "controls.count_mismatch": {
+   "code": "count-mismatch"
+  },
+  "controls.disconnected": {
+   "code": "disconnected-assembly"
+  },
+  "controls.duplicate_seam": {
+   "code": "duplicate-seam"
+  },
+  "controls.duplicate_sheet": {
+   "code": "duplicate-sheet"
+  },
+  "controls.improper_non_orthogonal": {
+   "code": "improper-rotation"
+  },
+  "controls.improper_reflection": {
+   "code": "improper-rotation"
+  },
+  "controls.invalid_not_an_edge": {
+   "code": "invalid-boundary-id"
+  },
+  "controls.invalid_not_breakpoint": {
+   "code": "invalid-boundary-id"
+  },
+  "controls.invalid_reversed_edge": {
+   "code": "invalid-boundary-id"
+  },
+  "controls.invalid_t_equal": {
+   "code": "invalid-boundary-id"
+  },
+  "controls.invalid_wrong_sheet": {
+   "code": "invalid-boundary-id"
+  },
+  "controls.length_mismatch": {
+   "code": "length-mismatch"
+  },
+  "controls.malformed_a_seam_with_an_empty_chain": {
+   "code": "malformed-input"
+  },
+  "controls.malformed_bool_dihedral": {
+   "code": "malformed-input"
+  },
+  "controls.malformed_duplicate_angle_entry": {
+   "code": "malformed-input"
+  },
+  "controls.malformed_empty_tolerance_source": {
+   "code": "malformed-input"
+  },
+  "controls.malformed_float_gap": {
+   "code": "malformed-input"
+  },
+  "controls.malformed_float_outline": {
+   "code": "malformed-input"
+  },
+  "controls.malformed_float_translation": {
+   "code": "malformed-input"
+  },
+  "controls.malformed_interval_t_not_lowest_terms": {
+   "code": "malformed-input"
+  },
+  "controls.malformed_missing_seams": {
+   "code": "malformed-input"
+  },
+  "controls.malformed_non_string_seam_id": {
+   "code": "malformed-input"
+  },
+  "controls.malformed_rotation_den_zero": {
+   "code": "malformed-input"
+  },
+  "controls.malformed_rotation_not_lowest_terms": {
+   "code": "malformed-input"
+  },
+  "controls.malformed_wrong_version": {
+   "code": "malformed-input"
+  },
+  "controls.o2_insertion": {
+   "cause": [
+    "o2",
+    "line-misses-panel"
+   ],
+   "code": "operator-rejected"
+  },
+  "controls.o2_make_sheet": {
+   "cause": [
+    "o2",
+    "duplicate-vertex"
+   ],
+   "code": "operator-rejected"
+  },
+  "controls.o2_pose_angle_range": {
+   "cause": [
+    "o2",
+    "angle-out-of-range"
+   ],
+   "code": "operator-rejected"
+  },
+  "controls.o2_pose_assignment": {
+   "cause": [
+    "o2",
+    "assignment-mismatch"
+   ],
+   "code": "operator-rejected"
+  },
+  "controls.oob_gap": {
+   "code": "out-of-bounds"
+  },
+  "controls.oob_rotation_entries": {
+   "code": "out-of-bounds"
+  },
+  "controls.oob_translation": {
+   "code": "out-of-bounds"
+  },
+  "controls.precedence_i_oob_gap_and_unknown_sheet": {
+   "code": "out-of-bounds"
+  },
+  "controls.precedence_ii_stale_and_count": {
+   "code": "stale-boundary-id"
+  },
+  "controls.precedence_iii_chain_order_and_length": {
+   "code": "chain-order"
+  },
+  "controls.precedence_iv_seam_major_length_first": {
+   "code": "length-mismatch"
+  },
+  "controls.precedence_iv_seam_major_reuse_later": {
+   "code": "boundary-reused"
+  },
+  "controls.precedence_unknown_root_before_improper": {
+   "code": "unknown-sheet"
+  },
+  "controls.stale": {
+   "code": "stale-boundary-id"
+  },
+  "controls.unknown_crease": {
+   "code": "unknown-crease"
+  },
+  "controls.unknown_root_sheet": {
+   "code": "unknown-sheet"
+  },
+  "controls.unknown_seam_sheet": {
+   "code": "unknown-sheet"
+  },
+  "rotation_denominators_above_1e9": {
+   "chi": 1,
+   "digest": "5ec0bd4ab23156c6658a116804391376e1f34b9fae573e70041dc86c4afca565",
+   "edges": {
+    "creases": 0,
+    "free": 3,
+    "seam_pairs": 3
+   },
+   "seams": 3,
+   "sheets": 3
+  }
+ },
+ "float": {
+  "closed_forms_L_or_deg": {
+   "H6.b": [
+    2.083778132003164,
+    20.0
+   ],
+   "Y2.c": [
+    1.4142135623730951,
+    90.0
+   ],
+   "Y3.b": [
+    0.34862297099063266,
+    10.0
+   ],
+   "Y4.a": [
+    2.8284271247461903,
+    null
+   ],
+   "Y4.c": [
+    4.0,
+    null
+   ],
+   "Y5": [
+    0.0,
+    30.0
+   ]
+  },
+  "fixtures": {
+   "H1": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 1.1102230246251563e-07
+   },
+   "H2": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 2.509338014458616e-07
+   },
+   "H2prime": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 2.6985259836551605e-07
+   },
+   "H3": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 3.542606364781278e-07
+   },
+   "H4": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 2.6985259836551605e-07
+   },
+   "H5": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 9.690821045004956e-08
+   },
+   "H6.a": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 2.6985259836551605e-07
+   },
+   "H6.b": {
+    "closure": "open",
+    "open_seams": {
+     "lateral:band:0:4000000:0:1|band:0:4000000:1:0": {
+      "r_pos_L": 2.0837781320031614,
+      "r_rot_deg": 20.00000000000001
+     }
+    },
+    "worst_closed_r_pos_over_tau": 1.345346676881034e-07
+   },
+   "H7.second": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 1.1102230246251563e-07
+   },
+   "Y2.a": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 4.9995996217394876e-08
+   },
+   "Y2.b": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 4.9995996217394876e-08
+   },
+   "Y2.c": {
+    "closure": "open",
+    "open_seams": {
+     "s23": {
+      "r_pos_L": 1.4142135623730951,
+      "r_rot_deg": 90.0
+     }
+    },
+    "worst_closed_r_pos_over_tau": 0.0
+   },
+   "Y2.translated_1000L": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 3.53525079574969e-08
+   },
+   "Y3.a": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 1.9379924642556613e-07
+   },
+   "Y3.b": {
+    "closure": "open",
+    "open_seams": {
+     "self": {
+      "r_pos_L": 0.34862297099063305,
+      "r_rot_deg": 10.000000000000012
+     }
+    }
+   },
+   "Y4.a": {
+    "closure": "open",
+    "open_seams": {
+     "s": {
+      "r_pos_L": 2.8284271247461903,
+      "r_rot_deg": null
+     }
+    }
+   },
+   "Y4.a_gap_closed": {
+    "closure": "closed"
+   },
+   "Y4.a_gap_open": {
+    "closure": "open",
+    "open_seams": {
+     "s": {
+      "r_pos_L": 2.8284271247461903,
+      "r_rot_deg": null
+     }
+    }
+   },
+   "Y4.b": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 4.0821559971578437e-08
+   },
+   "Y4.c": {
+    "closure": "open",
+    "open_seams": {
+     "s": {
+      "r_pos_L": 4.0,
+      "r_rot_deg": null
+     }
+    }
+   },
+   "Y5": {
+    "closure": "open",
+    "open_seams": {
+     "s23": {
+      "r_pos_L": 8.659560562354933e-17,
+      "r_rot_deg": 30.00000000000001
+     }
+    },
+    "worst_closed_r_pos_over_tau": 0.0
+   },
+   "Y6": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 2.668644028324481e-07
+   },
+   "Y7.c": {
+    "closure": "open",
+    "open_seams": {
+     "s23": {
+      "r_pos_L": 8.659560562354933e-17,
+      "r_rot_deg": 180.0
+     }
+    },
+    "worst_closed_r_pos_over_tau": 0.0
+   },
+   "rotation_denominators_above_1e9": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 4.999597955207113e-08
+   }
+  },
+  "worst_closed_r_pos_over_tau": {
+   "fixture": "H3",
+   "value": 3.542606364781278e-07
+  }
+ },
+ "script_sha256": {
+  "m3-fixtures.json": "a6f576e93456bbb23c86197d98a3b12a7868cdea3abe664cbaee7652aa5c27fc",
+  "m3.py": "5a5e3d2df6d451c08ea87d0d237bdcc24483c822e61eafac808e857ad281e0b5",
+  "oracles_m3.py": "105cc87e58c8b4013332a0ee73a4bbac996bf9e1c0f941d32288cae5df22d480",
+  "run_evidence_m3.py": "5dd9f7f0751dac4e2ae66138284ac27e707035323898042ef9a15d9a1b27044e",
+  "test_m3.py": "7238670702c75dc178c3236282ed4766eb370aa2648089d0773dbe9f888ec036"
+ },
+ "timing": {
+  "conditions": {
+   "implementation": "CPython",
+   "machine": "arm64",
+   "note": "wall clock on a shared developer machine; medians; no budget, no performance claim",
+   "platform": "macOS-26.5.1-arm64-arm-64bit",
+   "python": "3.9.6"
+  },
+  "tube_k_gon_assemble": [
+   {
+    "closure": "closed",
+    "k": 4,
+    "median_ms": 1.94,
+    "r_pos_over_tau": 1.6783507063882085e-07,
+    "r_rot_deg": 1.403341859706975e-14
+   },
+   {
+    "closure": "closed",
+    "k": 8,
+    "median_ms": 5.11,
+    "r_pos_over_tau": 2.496533093275311e-07,
+    "r_rot_deg": 3.81666561775622e-14
+   },
+   {
+    "closure": "closed",
+    "k": 16,
+    "median_ms": 12.64,
+    "r_pos_over_tau": 2.474133348278567e-07,
+    "r_rot_deg": 3.1805546814635168e-15
+   },
+   {
+    "closure": "closed",
+    "k": 32,
+    "median_ms": 37.61,
+    "r_pos_over_tau": 1.0490152151404623e-06,
+    "r_rot_deg": 3.1805546814635168e-15
+   },
+   {
+    "closure": "closed",
+    "k": 64,
+    "median_ms": 121.24,
+    "r_pos_over_tau": 1.6187577586614943e-06,
+    "r_rot_deg": 0.0
+   }
+  ],
+  "zigzag_chain_compose_o1": [
+   {
+    "closure": "closed",
+    "median_ms": 3.81,
+    "seam_segments": 4,
+    "sheets": 4,
+    "stations": 2,
+    "worst_r_pos_over_tau": 2.6985259836551605e-07
+   },
+   {
+    "closure": "closed",
+    "median_ms": 13.94,
+    "seam_segments": 20,
+    "sheets": 12,
+    "stations": 4,
+    "worst_r_pos_over_tau": 4.0313763779980927e-07
+   },
+   {
+    "closure": "closed",
+    "median_ms": 33.62,
+    "seam_segments": 52,
+    "sheets": 28,
+    "stations": 8,
+    "worst_r_pos_over_tau": 5.10392701136445e-07
+   },
+   {
+    "closure": "closed",
+    "median_ms": 85.01,
+    "seam_segments": 116,
+    "sheets": 60,
+    "stations": 16,
+    "worst_r_pos_over_tau": 5.225882234050403e-07
+   },
+   {
+    "closure": "closed",
+    "median_ms": 185.04,
+    "seam_segments": 244,
+    "sheets": 124,
+    "stations": 32,
+    "worst_r_pos_over_tau": 4.6133204856280456e-07
+   },
+   {
+    "closure": "closed",
+    "median_ms": 307.59,
+    "seam_segments": 500,
+    "sheets": 252,
+    "stations": 64,
+    "worst_r_pos_over_tau": 4.5364890452709313e-07
+   }
+  ],
+  "zigzag_exponent_segments_8_to_64_stations": 0.9871678777890205
+ }
+}
