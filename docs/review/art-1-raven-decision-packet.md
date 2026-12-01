@@ -99,6 +99,29 @@ The work done under these decisions is in §11.
 
 The work done under these decisions is in §12.
 
+### 0.5 Decisions D-11 to D-14 (2026-12-01)
+
+**Source.** The owner's explicit message, relayed to the agent in the Kanna handoff "M3 Operator Composition & modular seam laboratory", received on 2026-12-01. It was issued against `main` @ `5886475d04db76f58105080f63d01426d2d72311`, with draft PR #14 at `97feb0e4d0cad431850a4ca7e5086015c45db33f` ("Math lab" run 46127154903 and production "CI" run 46127154867, both green at that head) and draft PR #11 at `616b0cfd316522d038e804cab9eaf04bc715bb59`. **Recorded by the agent.** It is an owner instruction relayed to the agent. It is not a GitHub review or approval, and the identity is not cryptographically verified. They answer the recommendations of §12.6.
+
+**Where these decisions live.** As for §0.3 and §0.4: on the draft branch of PR #14 only, not in force on `main` until a merge is separately authorized (GOV-1).
+
+**What kind of permission this is.** D-11 and D-13 permit **laboratory research execution** only: contracts, oracles, standalone scripts under `docs/research/geometry-operator-lab/` and their evidence. D-12 narrows that scope. D-14 stops a line of work. No row approves a merge, a production API, a Foldon or runtime contract, a seam or attachment engine, Geometry V4, Phase 4, an object model, a visual result, a gate, or an answer to Q1–Q6.
+
+| ID | Decision | Exactly what it covers | What it does not cover |
+|---|---|---|---|
+| **D-11** | **Authorize the D-8 modular seams as laboratory research** | A versioned M3 seam contract that resolves, **before** its independent review and freeze: stable boundary identity, whole multi-segment seam compatibility, orientation, and cycle closure; then its laboratory tests and evidence | A production resolution of Q1, Q2 or Q4; ADR 0019; a Foldon `join` edge kind; a runtime seam or attachment engine; O3 general attachment; closed crease networks; the D-9 topics (multi-host attachments, holes, advanced seam topology), which stay in M4 |
+| **D-12** | **M3 composes parallel-section bands first.** Tilted sections stay limited to single bands; **no tilted chains** | M3 uses O1 v1.1 (parallel planes). O1 v2.2 stays a single-band result, and its regression stays unchanged | Any tilted composition or tilted chain; an extension of O1 v2.2; a claim about chains of tilted bands (CE1 and CE2 stand) |
+| **D-13** | **Execute M3 (O1 + O2 composition) in the isolated laboratory**, with freeze-first TDD and independent oracles | Contract frozen after an independent mathematical review and **before** any executable test; red-first tests through public functions; an implementation by a separate agent; an independent final review; one bounded revision; the Math lab CI updated to include M3 | M4 and M5; O3 general attachment; production adoption; Geometry V4; Phase 4; object modelling; any merge; any visual approval; Kanna Home; any package, app, experiment, runtime dependency, server, deployment or settings change |
+| **D-14** | **Stop expanding the Generic Form Method.** Only disable invalid diagnostics and document limitations | Disable the asymmetric (rotation-grid) P1 path, invalid by erratum D10-1, in the active diagnostics, so that it can no longer produce a verdict; a targeted regression test; documentation of the open limitations D10-2, D10-3, D10-7 and D10-8 and of the claims they withdraw; a clear split between historical evidence and current valid read-outs (method §16.2). This answers §12.6 row D-14: **no further method round** | A new metric, a replacement for the disabled path, any threshold change, any artwork or redesign, adoption of the method, another broad review cycle, and any change to ART-0…ART-5 or GEO-0…GEO-7 |
+
+**Unchanged by these decisions:**
+- B-2 v7 stays **NOT APPROVED**. B (perched) stays the selected direction only (ART-D3a).
+- ART-D3c, Q1–Q6, ADR 0018 and ADR 0019, and the Phase 3 exit stay pending. D-11 is a laboratory research authorization; it is **not** a production resolution of Q1, Q2 or Q4.
+- No PR is merged; PR #14 and PR #11 stay drafts, and PR #11 is untouched. No M4, M5, O3 general attachment, Geometry V4, Phase 4, production adoption, object modelling, visual approval or Kanna Home work. Every local server stays stopped.
+- Every frozen contract (O1 v1.1, O1 v2.2, O2 v1.1), fixture, historical evidence file and artwork digest on this branch stays as it is. The M3.1 evidence is kept as a historical record.
+
+The work done under these decisions is in §13.
+
 The original request follows.
 
 - Original status (before §0): **DECISION REQUEST. Nothing here is decided, approved or adopted.** This packet asks the owner for three separate decisions:
