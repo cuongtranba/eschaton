@@ -182,15 +182,20 @@ def _classify(uid, bps, iid):
 
 
 def _sheet_value_boundary(sheet):
-    """Canonical outline ring and breakpoints of an O2 sheet value (structure checked, geometry trusted)."""
-    _need(isinstance(sheet, dict) and isinstance(sheet.get("outline"), list) and len(sheet["outline"]) >= 3
-          and isinstance(sheet.get("creases"), list), "sheet is not an O2 sheet value")
-    ring = _canonical([_ipair(v, "outline vertex") for v in sheet["outline"]])
+    """Canonical outline ring and breakpoints of an O2 sheet value (contract 17 E5): the outline must pass
+    O2 make_sheet and every crease endpoint must be a lowest-terms rational point on the outline boundary."""
+    _need(isinstance(sheet, dict) and isinstance(sheet.get("creases"), list), "sheet is not an O2 sheet value")
+    made = o2.make_sheet(sheet.get("outline"))
+    _need(made["ok"], "sheet outline is rejected by O2 make_sheet (%s)" % made.get("error", {}).get("code"))
+    ring = [tuple(v) for v in made["sheet"]["outline"]]
     extra = []
     for c in sheet["creases"]:
         _need(isinstance(c, dict) and isinstance(c.get("endpoints"), list) and len(c["endpoints"]) == 2,
               "crease is not an O2 crease record")
-        extra.extend(_rpoint(e, "crease endpoint") for e in c["endpoints"])
+        for e in c["endpoints"]:
+            p = _rpoint(e, "crease endpoint")
+            _need(any(_param(a, b, p) is not None for a, b in _edges(ring)), "a crease endpoint is off the outline")
+            extra.append(p)
     return ring, _breakpoints(ring, extra)
 
 
@@ -436,13 +441,13 @@ def _posed_at(st, fid, x):
 # ------------------------------------------------------------------ assemble: seams (contract 4.3, 8 step 5)
 
 def _check_seams(seams, built):
+    ids = [e["id"] for e in seams]
+    repeated = sorted(sid for sid in set(ids) if ids.count(sid) > 1)
+    if repeated:
+        raise _Fail("duplicate-seam", {"seam": repeated[0]})
     used = set()
-    seen = set()
     for e in sorted(seams, key=lambda x: x["id"]):
         sid = e["id"]
-        if sid in seen:
-            raise _Fail("duplicate-seam", {"seam": sid})
-        seen.add(sid)
         for tag, (uid, _) in zip("ab", e["sides"]):
             if uid not in built:
                 raise _Fail("unknown-sheet", {"seam": sid, "side": tag, "sheet": uid})
@@ -591,13 +596,15 @@ def _assemble(inp):
             judged = ell >= 1e-3 * m_e
             if r_pos > tol_pos or (judged and r_rot > tol_rot):
                 verdict = "open"
-            elif r_rot > tol_rot:
+            elif not judged:
                 verdict = "not-verified"
-        measured = []
-        for i in range(n):
-            t = _unit(_sub3(_apply(gp, P["posed"][i + 1]), _apply(gp, P["posed"][i])))
-            measured.append(_dihedral(_mat_vec(gp[0], P["normals"][i]), _mat_vec(gq[0], Q["normals"][n - 1 - i]), t))
-        flat = all(abs(m) <= dsum * ROT_STEP_DEG for m in measured)
+        # contract 17 E1: the hinge angle is defined only where the seam is closed
+        measured = [None] * n
+        if verdict == "closed":
+            for i in range(n):
+                t = _unit(_sub3(_apply(gp, P["posed"][i + 1]), _apply(gp, P["posed"][i])))
+                measured[i] = _dihedral(_mat_vec(gp[0], P["normals"][i]), _mat_vec(gq[0], Q["normals"][n - 1 - i]), t)
+        flat = verdict == "closed" and all(abs(m) <= dsum * ROT_STEP_DEG for m in measured)
         touched = {class_of[(P["sheet"], x)] for x in P["pts"]}
         dissolvable = flat and all(abs(classes[k]["total"] - 360.0) <= FLAT_TOTAL_BAND_DEG
                                    for k in touched if classes[k]["interior"])
@@ -705,13 +712,15 @@ def _parse_plan(plan):
         _ipair(c["p"], "plan crease p")
         _ipair(c["q"], "plan crease q")
         _need(c["assignment"] in ASSIGNMENTS and isinstance(c["assignment"], str), "plan crease assignment")
+    keyed = set()
     for a in p["angles"]:
         _keys(a, ("sheet", "endpoints", "angle"), what="plan angle")
         _str(a["sheet"], "plan angle sheet")
         _need(isinstance(a["endpoints"], list) and len(a["endpoints"]) == 2, "plan angle endpoints")
-        for e in a["endpoints"]:
-            _rpoint(e, "plan angle endpoint")
+        key = (a["sheet"], tuple(sorted(_rpoint(e, "plan angle endpoint") for e in a["endpoints"])))
         _need(_is_num(a["angle"]), "plan angle is not a finite number")
+        _need(key not in keyed, "plan has two angle entries for one crease of sheet %s" % a["sheet"])
+        keyed.add(key)
     _need(isinstance(p["dihedral_override"], dict) and all(isinstance(k, str) and _is_num(v)
                                                             for k, v in p["dihedral_override"].items()),
           "plan dihedral_override must map seam ids to finite numbers")
@@ -834,6 +843,10 @@ def _compose_o1(stations, plan):
             lo, hi = band["ring_a"]["z"], band["ring_b"]["z"]
             for a, b, n in _ring_edges([tuple(v) for v in ring]):
                 pairs.append(("cap", "band:%d:%d:%d:%d" % (lo, hi, n[0], n[1]), "cap:%d" % z, (a + (z,), b + (z,))))
+    generated = {"%s:%s|%s" % ((kind,) + tuple(sorted((u, v)))) for kind, u, v, _ in pairs}
+    for sid in sorted(plan["dihedral_override"]):
+        if sid not in generated:
+            raise _Fail("unknown-seam", {"dihedral_override": sid})
     if len(sheets) > SHEETS_MAX or len(pairs) > SEAMS_MAX:
         raise _Fail("out-of-bounds", "the composition has %d sheets and %d seams" % (len(sheets), len(pairs)))
 
