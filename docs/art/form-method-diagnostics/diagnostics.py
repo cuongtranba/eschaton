@@ -64,12 +64,18 @@ def normalise(poly):
     return [((x - cx) / hx, (y - cy) / hy) for x, y in poly]
 
 
+ASYMMETRIC_P1_DISABLED = ("asymmetric (rotation-grid) P1 path disabled under owner decision D-14: erratum D10-1 "
+                          "(method section 16.1) shows its grid error is two-sided, so [d, d + bound] is not an "
+                          "interval for the true value and no verdict may be drawn from it")
+
+
 def profile_distance(a, b, symmetric=True, step=0.002, rotation_steps=720):
     """P1 profile distance d in half-extents, minimised over admissible frame changes.
 
-    symmetric=True: identity and the mirror x -> -x. symmetric=False: rotations in the plane on a
-    grid of rotation_steps (the grid adds at most pi/rotation_steps * sqrt(2) to the bound).
-    Returns (d, bound)."""
+    symmetric=True: identity and the mirror x -> -x. symmetric=False (rotations on a grid) is disabled
+    (D-14, erratum D10-1) and raises ValueError. Returns (d, bound)."""
+    if not symmetric:
+        raise ValueError(ASYMMETRIC_P1_DISABLED)
     na = normalise(a)
     candidates = []
     if symmetric:
@@ -297,7 +303,10 @@ def measurement_floor(a, b, eps, symmetric=True, rotation_steps=720):
     The Hausdorff distance between two normalised boundaries moves by at most the sum of the two
     sections' normalised displacements. For asymmetric masses the floor is the maximum over the
     rotation grid (a rotated per-axis error eps is at most eps * sqrt(2) per axis). Returns None for a
-    degenerate section (a zero half-extent) or when eps reaches a half-extent."""
+    degenerate section (a zero half-extent) or when eps reaches a half-extent. The asymmetric path is
+    disabled (D-14, erratum D10-1) and raises ValueError."""
+    if not symmetric:
+        raise ValueError(ASYMMETRIC_P1_DISABLED)
     if min(_half_extents(a)) <= 0.0 or min(_half_extents(b)) <= 0.0:
         return None
     if symmetric:
@@ -337,7 +346,11 @@ def classify_p1(d, bound, floor, target):
 
 
 def p1_conformance(a, b, target, eps, symmetric=True, step=0.002, rotation_steps=720):
-    """Profile distance, its sampling bound, the measurement floor and the three-outcome verdict."""
+    """Profile distance, its sampling bound, the measurement floor and the three-outcome verdict.
+
+    The asymmetric path gives the outcome 'disabled' and no number (D-14, erratum D10-1)."""
+    if not symmetric:
+        return {"outcome": "disabled", "reason": ASYMMETRIC_P1_DISABLED, "d": None, "bound": None, "floor": None}
     floor = measurement_floor(a, b, eps, symmetric, rotation_steps)
     if floor is None:
         return {"outcome": "not-applicable", "d": None, "bound": None, "floor": None}

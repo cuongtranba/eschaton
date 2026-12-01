@@ -29,10 +29,14 @@ class ProfileDistance(unittest.TestCase):
     def test_a_turned_profile_scaled_along_its_axis_has_distance_zero(self):
         self.assertLess(dg.profile_distance(CIRCLE, [(3 * x, 3 * y) for x, y in CIRCLE])[0], 1e-12)
 
-    def test_a_rotated_profile_of_an_asymmetric_mass_has_distance_near_zero(self):
+    def test_D10_1_regression_the_disabled_asymmetric_path_gives_no_number_and_no_verdict(self):
         rot = [(math.cos(0.35) * x - math.sin(0.35) * y, math.sin(0.35) * x + math.cos(0.35) * y) for x, y in PENT]
-        d, bound = dg.profile_distance(PENT, rot, symmetric=False)
-        self.assertLessEqual(d, bound)
+        outcomes = [dg.p1_conformance(PENT, rot, t, 1e-6, symmetric=False) for t in ("change", "constant")]
+        self.assertEqual([(o["outcome"], o["d"], o["floor"]) for o in outcomes], [("disabled", None, None)] * 2)
+        for f in (lambda: dg.profile_distance(PENT, rot, symmetric=False),
+                  lambda: dg.measurement_floor(PENT, rot, 1e-6, symmetric=False)):
+            with self.assertRaises(ValueError):
+                f()
 
 
 class SingleSectionDistance(unittest.TestCase):

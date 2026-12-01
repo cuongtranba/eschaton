@@ -191,7 +191,7 @@ A solid mass's sections change profile where the brief, from the subject's funct
 - **Declared targets.** For each pair of consecutive declared stations, the brief states one target with its layer-S reason, before the artwork (§4.0):
   - **`change`**, saying what changes. For example: "the back rounds into the neck"; "the bonnet flattens into the cowl".
   - **`constant`**, saying why. For example: a turned vessel, a lighthouse, a fuselage of circular section, an extrusion, or a prism justified under D-4a.
-> **Errata D10-1…D10-10 (§16.1) supersede this text where they conflict.** In particular the asymmetric (rotation-grid) path is **not valid** (D10-1), and the claim that P1 does not depend on the partition is false (D10-3).
+> **Errata D10-1…D10-10 (§16.1) supersede this text where they conflict.** In particular the asymmetric (rotation-grid) path is **not valid** (D10-1), and the claim that P1 does not depend on the partition is false (D10-3). **Under D-14 (§16.2) the asymmetric path is disabled in the diagnostics and gives no read-out**, and method expansion has stopped.
 
 - **Read-out (data, computed by [`diagnostics.py`](form-method-diagnostics/diagnostics.py) `p1_conformance`; D-10 correction of erratum R1, §16):**
   - `d`, the profile distance: Hausdorff distance between the normalised section boundaries. **Frame:** each section separately, its bounding-box centre to the origin and each axis scaled to [−1, 1]², minimised over the identity and the mirror x → −x for symmetric masses and over a rotation grid for asymmetric ones. So `d` is in **normalised half-extents**, a shape distance with size and aspect removed. It is not a length in model units.
@@ -638,3 +638,32 @@ Each normalised boundary point therefore moves by at most `δ_X = √((3ε/(h_x 
 - R4 is **resolved, with minor gaps** (D10-9).
 
 M3.1 stays a **proposal**, not adopted. Any further method work needs a new owner decision.
+
+### 16.2 D-14: method expansion stopped; disabled diagnostics and stated limitations (2026-12-01)
+
+**Authority.** Owner decision D-14 (decision packet §0.5): stop expanding this method; only disable invalid diagnostics and document limitations. No new metric, no replacement path, no threshold change, no artwork, no adoption and no further review cycle. M3.1 stays a **proposal**. ART-0…ART-5 and GEO-0…GEO-7 are unchanged.
+
+**Disabled (code).**
+
+| Diagnostic | Why | What it does now |
+|---|---|---|
+| Asymmetric (rotation-grid) P1: `profile_distance(…, symmetric=False)`, `measurement_floor(…, symmetric=False)`, `p1_conformance(…, symmetric=False)` in [`diagnostics.py`](form-method-diagnostics/diagnostics.py) | D10-1: the grid error is two-sided, so `[d, d + b]` is not an interval for the true value. Identical profiles (PENT and PENT turned by 0.35 rad, `ε_m = 1e-6`) read `change` → conforms and `constant` → does not conform | `p1_conformance` returns the outcome `disabled` with no number; the two other functions raise `ValueError`. A regression test (`test_D10_1_regression_…`) fails on the previous code with exactly those two misleading verdicts and passes now. **There is no P1 read-out for asymmetric masses.** P1 is "not applicable" to them under this text |
+
+**Limitations that stay open (documented, not fixed).** Each one restricts where a read-out may be used. None is a pass.
+
+| Erratum | Limitation | Consequence for any use |
+|---|---|---|
+| D10-2 | φ grows without bound as a half-extent approaches `ε_m` and has no cap at the largest possible `d` (2√2). The script does not enforce a cap, because choosing one would be a new threshold | A symmetric read-out is usable only with `ε_m` **declared and sourced before** the read-out, and only where φ is small against 2√2. A `constant` → conforms read-out with a large φ is **not** evidence that the profile is constant. Exact data cannot confirm `constant` at the default step |
+| D10-3 | P1 depends on the station/junction partition: reclassifying a landmark changes the station pairs | The sentence "P1 cannot be changed by the partition" (rule 7) is **withdrawn**. Any P1 read-out is valid only for the pair set declared with it |
+| D10-4 | Junction ranges | Withdrawn (as recorded) |
+| D10-7 | P6 hole areas are computed in px by `sil_topology.py` (PIL) **without controls**; φ and the three outcomes were computed on synthetic controls only, never on committed geometry | P6 numbers are "computed, without controls"; no P1 conformance verdict exists for any committed artwork |
+| D10-8 | The floor 3ε/(h − ε) is valid but loose; the tight bound is 2ε/(h − ε) | Outcomes near the floor depend on that slack (the R1 regression case is `NOT VERIFIED` under the tight bound). No bound is changed |
+
+**Historical evidence and current read-outs.**
+
+| Record | Status |
+|---|---|
+| [`evidence/m31-readouts.json`](form-method-diagnostics/evidence/m31-readouts.json) (M3.1, `e26ccae`) | **Historical, kept unchanged.** It uses the symmetric path only. Regenerating it with the D-14 script gives a file identical except for the pinned `diagnostics.py` hash (`36d4c495…5434` → `1e4b4e6b…c8ab`); that was checked outside the repository and discarded |
+| [check](form-method-check.md) §1.1 "any rotation in the section plane" and its "twisted single profile (asymmetric mass)" row | **Historical only.** Computed by a scratch script with the rotation minimisation that D10-1 invalidates. Not a current read-out |
+| The symmetric P1 read-outs (`d`, `b`, φ, three outcomes), `e_v` (information only), the cube control and the coefficients of variation | **Current, conditional** on the limitations above. Diagnostics, never a gate |
+

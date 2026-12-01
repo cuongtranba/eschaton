@@ -7,6 +7,7 @@
   - v6 and v7: `KEYS` and the named profiles in `c2f6_sumi_flight.py` and `c2f7_sumi_flight.py`, interpolated by `formkit.program(keys, sub=6)`, with section planes perpendicular to the spine axis (`slice_axis=(-1, 0, 0)`);
   - the same profiles are in `renders/b2v7/v5-v7-readouts.json` (where the key `"v6"` holds the **v7** data, as `b2v7_export.py` line 6 says);
   - spans: v5 2.00 L (brief §10), v6 2.033 L and v7 2.107 L (`ratios.span_L` in the read-out files). L is bill tip to tail tip, about 1.0 model unit.
+- **D-14 (2026-12-01, method §16.2).** The rotation minimisation for asymmetric masses used in §1.1 and in the "twisted single profile" row is invalid (erratum D10-1) and is now disabled in the diagnostics. Those rows are **historical only**, not current read-outs.
 - How the numbers were made: the formulas below were evaluated in a scratch script outside the repository (pure Python; Pillow rasterisation at 3000 px for silhouette unions). No script, runtime or lab was added. Every value can be recomputed by hand or by any polygon library from the inputs above. Rounding: three decimals.
 
 ## 1. P1: what is measured, and why
