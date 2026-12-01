@@ -548,6 +548,133 @@
    },
    "seams": 3,
    "sheets": 3
+  },
+  "v1_3.E1.two_squares": {
+   "chi": 0,
+   "digest": "cdd5b4322d16ad28a6fbedc109b70e59b4bfdca91b240ab955298daf771b6d2f",
+   "edges": {
+    "creases": 0,
+    "free": 4,
+    "seam_pairs": 2
+   },
+   "seams": 2,
+   "sheets": 2
+  },
+  "v1_3.E1.y6_d2_plus_90": {
+   "chi": 0,
+   "digest": "085d6adec96ba3708e65cb7d9fb082ae7ad5f13385811df12371282f4ccc88ff",
+   "edges": {
+    "creases": 0,
+    "free": 8,
+    "seam_pairs": 4
+   },
+   "seams": 4,
+   "sheets": 4
+  },
+  "v1_3.E2.corner_minus_60": {
+   "chi": 1,
+   "digest": "bb16b2c2924d75dae9bf2ff006f0874dbb2710f10ae2c646f77313b9c6993c33",
+   "edges": {
+    "creases": 2,
+    "free": 5,
+    "seam_pairs": 4
+   },
+   "seams": 3,
+   "sheets": 3
+  },
+  "v1_3.E2.corner_minus_90": {
+   "chi": 1,
+   "digest": "bb16b2c2924d75dae9bf2ff006f0874dbb2710f10ae2c646f77313b9c6993c33",
+   "edges": {
+    "creases": 2,
+    "free": 5,
+    "seam_pairs": 4
+   },
+   "seams": 3,
+   "sheets": 3
+  },
+  "v1_3.E2.corner_s12_minus_80": {
+   "chi": 1,
+   "digest": "bb16b2c2924d75dae9bf2ff006f0874dbb2710f10ae2c646f77313b9c6993c33",
+   "edges": {
+    "creases": 2,
+    "free": 5,
+    "seam_pairs": 4
+   },
+   "seams": 3,
+   "sheets": 3
+  },
+  "v1_3.E3.copy_first": {
+   "code": "duplicate-seam"
+  },
+  "v1_3.E3.copy_last": {
+   "code": "duplicate-seam"
+  },
+  "v1_3.E4.h8a_not_admissible": {
+   "code": "malformed-input"
+  },
+  "v1_3.E4.real_crease": {
+   "code": "malformed-input"
+  },
+  "v1_3.E4.tilted_h2prime": {
+   "code": "malformed-input"
+  },
+  "v1_3.E4.unknown_sheet": {
+   "code": "malformed-input"
+  },
+  "v1_3.E6.before_o2_insertion": {
+   "code": "unknown-seam"
+  },
+  "v1_3.E6.unknown_seam": {
+   "code": "unknown-seam"
+  },
+  "v1_3.E6.unknown_sheet_first": {
+   "code": "unknown-sheet"
+  },
+  "v1_3.E6.valid_override": {
+   "chi": 0,
+   "digest": "a2d6b37d149c38e6fb0ed5de799a01e276f351012696d47fc32c150f5ab52c38",
+   "edges": {
+    "creases": 0,
+    "free": 8,
+    "seam_pairs": 4
+   },
+   "seams": 4,
+   "sheets": 4
+  },
+  "v1_3.survivors.a_s2_pairing": {
+   "code": "length-mismatch"
+  },
+  "v1_3.survivors.b_root_before_seams_improper": {
+   "code": "improper-rotation"
+  },
+  "v1_3.survivors.b_root_before_seams_unknown": {
+   "code": "unknown-sheet"
+  },
+  "v1_3.survivors.c_compose_gap_with_empty_source": {
+   "code": "malformed-input"
+  },
+  "v1_3.survivors.f_faces_in_ring_order": {
+   "chi": 1,
+   "digest": "5a0a5030c3e6c964bd5747e033c97a3106c20249c7d598885caec223c0341c70",
+   "edges": {
+    "creases": 1,
+    "free": 4,
+    "seam_pairs": 0
+   },
+   "seams": 0,
+   "sheets": 1
+  },
+  "v1_3.survivors.g_plan_defaults": {
+   "chi": 0,
+   "digest": "a2d6b37d149c38e6fb0ed5de799a01e276f351012696d47fc32c150f5ab52c38",
+   "edges": {
+    "creases": 0,
+    "free": 8,
+    "seam_pairs": 4
+   },
+   "seams": 4,
+   "sheets": 4
   }
  },
  "float": {
@@ -716,6 +843,61 @@
    "rotation_denominators_above_1e9": {
     "closure": "closed",
     "worst_closed_r_pos_over_tau": 4.999597955207113e-08
+   },
+   "v1_3.E1.two_squares": {
+    "closure": "open",
+    "open_seams": {
+     "s2": {
+      "r_pos_L": 1.4142135623730951,
+      "r_rot_deg": 0.0
+     }
+    },
+    "worst_closed_r_pos_over_tau": 0.0
+   },
+   "v1_3.E1.y6_d2_plus_90": {
+    "closure": "open",
+    "open_seams": {
+     "d3": {
+      "r_pos_L": 5.999999999999999,
+      "r_rot_deg": 90.00000000000004
+     }
+    },
+    "worst_closed_r_pos_over_tau": 1.986027322597818e-07
+   },
+   "v1_3.E2.corner_minus_60": {
+    "closure": "not-verified",
+    "worst_closed_r_pos_over_tau": 0.0
+   },
+   "v1_3.E2.corner_minus_90": {
+    "closure": "not-verified",
+    "worst_closed_r_pos_over_tau": 0.0
+   },
+   "v1_3.E2.corner_s12_minus_80": {
+    "closure": "open",
+    "open_seams": {
+     "s23": {
+      "r_pos_L": 174.31148549531645,
+      "r_rot_deg": 10.000000000000004
+     }
+    },
+    "worst_closed_r_pos_over_tau": 0.0
+   },
+   "v1_3.E6.valid_override": {
+    "closure": "open",
+    "open_seams": {
+     "lateral:band:0:4000000:0:1|band:0:4000000:1:0": {
+      "r_pos_L": 4.705040823708615e-15,
+      "r_rot_deg": 8.899803975906991
+     }
+    },
+    "worst_closed_r_pos_over_tau": 1.446432890945179e-07
+   },
+   "v1_3.survivors.f_faces_in_ring_order": {
+    "closure": "closed"
+   },
+   "v1_3.survivors.g_plan_defaults": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 2.6985259836551605e-07
    }
   },
   "worst_closed_r_pos_over_tau": {
@@ -724,11 +906,11 @@
   }
  },
  "script_sha256": {
-  "m3-fixtures.json": "a6f576e93456bbb23c86197d98a3b12a7868cdea3abe664cbaee7652aa5c27fc",
-  "m3.py": "5a5e3d2df6d451c08ea87d0d237bdcc24483c822e61eafac808e857ad281e0b5",
-  "oracles_m3.py": "105cc87e58c8b4013332a0ee73a4bbac996bf9e1c0f941d32288cae5df22d480",
+  "m3-fixtures.json": "2b493a77b4854ca3c747a2fcc5592dd79846bd3a543df32e7d865a1430742ae0",
+  "m3.py": "5e8f0e1a91c08e503a69022d6a4f85c276cfcb9ed2e7e00d261ebc115b18628e",
+  "oracles_m3.py": "c61369d0aef56bccd5948d7052a956593eb68f5d2ed8349bf0ecc60ae8ee5a40",
   "run_evidence_m3.py": "5dd9f7f0751dac4e2ae66138284ac27e707035323898042ef9a15d9a1b27044e",
-  "test_m3.py": "7238670702c75dc178c3236282ed4766eb370aa2648089d0773dbe9f888ec036"
+  "test_m3.py": "58480944951818892df419caac0d3d5048cfc2e124aa2aaf55a78457016c544c"
  },
  "timing": {
   "conditions": {
@@ -742,35 +924,35 @@
    {
     "closure": "closed",
     "k": 4,
-    "median_ms": 1.94,
+    "median_ms": 1.72,
     "r_pos_over_tau": 1.6783507063882085e-07,
     "r_rot_deg": 1.403341859706975e-14
    },
    {
     "closure": "closed",
     "k": 8,
-    "median_ms": 5.11,
+    "median_ms": 3.75,
     "r_pos_over_tau": 2.496533093275311e-07,
     "r_rot_deg": 3.81666561775622e-14
    },
    {
     "closure": "closed",
     "k": 16,
-    "median_ms": 12.64,
+    "median_ms": 9.58,
     "r_pos_over_tau": 2.474133348278567e-07,
     "r_rot_deg": 3.1805546814635168e-15
    },
    {
     "closure": "closed",
     "k": 32,
-    "median_ms": 37.61,
+    "median_ms": 27.72,
     "r_pos_over_tau": 1.0490152151404623e-06,
     "r_rot_deg": 3.1805546814635168e-15
    },
    {
     "closure": "closed",
     "k": 64,
-    "median_ms": 121.24,
+    "median_ms": 92.1,
     "r_pos_over_tau": 1.6187577586614943e-06,
     "r_rot_deg": 0.0
    }
@@ -778,7 +960,7 @@
   "zigzag_chain_compose_o1": [
    {
     "closure": "closed",
-    "median_ms": 3.81,
+    "median_ms": 2.53,
     "seam_segments": 4,
     "sheets": 4,
     "stations": 2,
@@ -786,7 +968,7 @@
    },
    {
     "closure": "closed",
-    "median_ms": 13.94,
+    "median_ms": 9.01,
     "seam_segments": 20,
     "sheets": 12,
     "stations": 4,
@@ -794,7 +976,7 @@
    },
    {
     "closure": "closed",
-    "median_ms": 33.62,
+    "median_ms": 22.07,
     "seam_segments": 52,
     "sheets": 28,
     "stations": 8,
@@ -802,7 +984,7 @@
    },
    {
     "closure": "closed",
-    "median_ms": 85.01,
+    "median_ms": 48.76,
     "seam_segments": 116,
     "sheets": 60,
     "stations": 16,
@@ -810,7 +992,7 @@
    },
    {
     "closure": "closed",
-    "median_ms": 185.04,
+    "median_ms": 102.4,
     "seam_segments": 244,
     "sheets": 124,
     "stations": 32,
@@ -818,13 +1000,13 @@
    },
    {
     "closure": "closed",
-    "median_ms": 307.59,
+    "median_ms": 231.95,
     "seam_segments": 500,
     "sheets": 252,
     "stations": 64,
     "worst_r_pos_over_tau": 4.5364890452709313e-07
    }
   ],
-  "zigzag_exponent_segments_8_to_64_stations": 0.9871678777890205
+  "zigzag_exponent_segments_8_to_64_stations": 1.0344134128347862
  }
 }
