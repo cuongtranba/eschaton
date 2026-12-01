@@ -539,11 +539,10 @@ def classify_assembly(inp, bounds=True):
     if rotation_problem(root["rotation"]):
         return "improper-rotation"
     used = set()
-    seen = set()
+    ids = [e["id"] for e in seams]
+    if len(set(ids)) != len(ids):
+        return "duplicate-seam"
     for e in sorted(seams, key=lambda x: x["id"]):
-        if e["id"] in seen:
-            return "duplicate-seam"
-        seen.add(e["id"])
         sides = (e["a"], e["b"])
         if any(side["sheet"] not in info for side in sides):
             return "unknown-sheet"
@@ -716,7 +715,7 @@ def assemble_oracle(inp):
         is_tree = kind[sid] == "tree"
         if r_pos > tol_pos or (not is_tree and judged and r_rot > tol_rot):
             verdict = "open"
-        elif r_pos <= tol_pos and (is_tree or r_rot <= tol_rot):
+        elif is_tree or (judged and r_rot <= tol_rot):
             verdict = "closed"
         else:
             verdict = "not-verified"
@@ -726,7 +725,7 @@ def assemble_oracle(inp):
             b3 = g_apply(gp, P["posed"][i + 1])
             n_p = qrot(gp[0], newell_unit(sheets[P["sheet"]]["posed"][P["faces"][i]]))
             n_q = qrot(gq[0], newell_unit(sheets[Qs["sheet"]]["posed"][Qs["faces"][n - 1 - i]]))
-            measured.append(convention_angle(n_p, n_q, unit3(sub3(b3, a3))))
+            measured.append(convention_angle(n_p, n_q, unit3(sub3(b3, a3))) if verdict == "closed" else None)
         out_seams[sid] = {"kind": kind[sid], "P": P["sheet"], "Q": Qs["sheet"], "P_chain": P["chain"],
                           "Q_chain": Qs["chain"], "r_pos": r_pos, "r_rot": r_rot, "tol_pos": tol_pos,
                           "tol_rot": tol_rot, "judged": judged, "verdict": verdict, "measured": measured,
@@ -794,11 +793,11 @@ def assemble_oracle(inp):
     chi = len(classes) - (n_creases + n_pairs + n_free) + n_faces
     for sid, rec in out_seams.items():
         band = rec["depth_sum"] * ROT_STEP_DEG
-        flat = all(abs(t) <= band for t in rec["measured"])
+        flat = all(t is not None and abs(t) <= band for t in rec["measured"])
         touched = {uf.find((rec["P"], x)) for x in seams[sid]["P"]["pts"]}
         totals_ok = all(abs(c["total"] - 360.0) <= FLAT_TOTAL_BAND_DEG for c in classes
                         if c["interior"] and uf.find(c["members"][0]) in touched)
-        rec["locally_dissolvable"] = flat and totals_ok
+        rec["locally_dissolvable"] = rec["verdict"] == "closed" and flat and totals_ok
     verdicts = [r["verdict"] for r in out_seams.values()]
     closure = "closed" if all(v == "closed" for v in verdicts) else ("open" if "open" in verdicts else "not-verified")
     return {"placements": place, "depth": depth, "order": order, "placed_by": placed_by, "seams": out_seams,
@@ -978,12 +977,6 @@ def compose_oracle(stations, plan):
     for a in plan.get("angles", []):
         if a["sheet"] not in sheets:
             return {"error": "unknown-sheet"}
-    for uid in sorted(sheets):
-        rep = replay([[int(x), int(y)] for x, y in sheets[uid]["outline"]], recipes[uid])
-        if "error" in rep:
-            return {"error": "operator-rejected", "operator": "o2", "cause": rep["error"]}
-        sheets[uid]["rep"] = rep
-        sheets[uid]["extra"] = [e for ends, _ in rep["creases"] for e in ends]
 
     def chain_on(uid, x3, y3):
         rec = sheets[uid]
@@ -1017,6 +1010,15 @@ def compose_oracle(stations, plan):
                 band = [u for u, r in sheets.items() if r["kind"] == "band" and x3 in r["face"]["vertices"]
                         and y3 in r["face"]["vertices"]][0]
                 pairs.append(("cap", band, "cap:%d" % z, x3, y3))
+    generated = {"%s:%s|%s" % ((kind,) + tuple(sorted((u, v)))) for kind, u, v, _, _ in pairs}
+    if any(key not in generated for key in plan.get("dihedral_override", {})):
+        return {"error": "unknown-seam"}
+    for uid in sorted(sheets):
+        rep = replay([[int(x), int(y)] for x, y in sheets[uid]["outline"]], recipes[uid])
+        if "error" in rep:
+            return {"error": "operator-rejected", "operator": "o2", "cause": rep["error"]}
+        sheets[uid]["rep"] = rep
+        sheets[uid]["extra"] = [e for ends, _ in rep["creases"] for e in ends]
     seams = []
     for kind, u, v, x3, y3 in pairs:
         p_uid, q_uid = sorted((u, v))

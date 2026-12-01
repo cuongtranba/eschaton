@@ -1,0 +1,122 @@
+M3 red2 run: contract v1.3 (17, errata E1-E6) @ c520b1d; tests, oracle and fixtures updated (uncommitted); m3.py at 072e65b unchanged
+python: Python 3.9.6; platform: macOS-26.5.1-arm64-arm-64bit (arm64)
+command: cd <worktree> && python3 -m unittest -v docs/research/geometry-operator-lab/test_m3.py
+result: Ran 120 tests in 45.571s; FAILED (failures=28, errors=4)
+tests: 120 (102 earlier + 18 new in ErrataV13); passing 100; failing or erroring tests 20 (earlier 8, new 12); failure entries with subtests: see summary
+
+== new tests (ErrataV13), unittest -v status (a line ending in '...' has subtests; their outcome is listed below) ==
+test_an_empty_compose_plan_takes_the_defaults_regression_mutant_56 (docs.research.geometry-operator-lab.test_m3.ErrataV13) ... ok
+test_compose_gap_beyond_1e9_with_an_empty_source_is_malformed_not_out_of_bounds_regression_mutant_34 (docs.research.geometry-operator-lab.test_m3.ErrataV13) ... ok
+test_e1_an_open_seam_reports_null_dihedrals_and_is_not_locally_dissolvable (docs.research.geometry-operator-lab.test_m3.ErrataV13) ... FAIL
+test_e1_y6_with_d2_at_plus_90_reports_null_on_the_open_d3_regression_erratum_e1 (docs.research.geometry-operator-lab.test_m3.ErrataV13) ... FAIL
+test_e2_an_unjudged_closing_rotation_off_by_30_degrees_is_not_verified_not_open_regression_mutants_38_55 (docs.research.geometry-operator-lab.test_m3.ErrataV13) ... FAIL
+test_e2_an_unjudged_closing_rotation_that_fits_is_not_verified_not_closed_regression_mutants_38_55 (docs.research.geometry-operator-lab.test_m3.ErrataV13) ... FAIL
+test_e2_an_unjudged_closing_seam_with_a_positional_gap_is_open (docs.research.geometry-operator-lab.test_m3.ErrataV13) ... FAIL
+test_e3_duplicate_seam_is_reported_naming_s12_whichever_copy_comes_first (docs.research.geometry-operator-lab.test_m3.ErrataV13) ... FAIL
+test_e4_duplicate_plan_angle_entries_are_malformed_before_o1_chart_and_unknown_sheet_checks (docs.research.geometry-operator-lab.test_m3.ErrataV13) ... test_e5_remap_boundary_returns_malformed_input_for_either_invalid_argument (docs.research.geometry-operator-lab.test_m3.ErrataV13) ... test_e5_sheet_boundary_returns_malformed_input_for_invalid_sheet_values (docs.research.geometry-operator-lab.test_m3.ErrataV13) ... test_e5_valid_sheets_in_any_outline_rotation_and_orientation_are_still_accepted (docs.research.geometry-operator-lab.test_m3.ErrataV13) ... ok
+test_e6_an_override_naming_no_generated_seam_is_unknown_seam (docs.research.geometry-operator-lab.test_m3.ErrataV13) ... FAIL
+test_e6_an_override_of_a_generated_seam_is_declared_and_opens_the_cycle_by_its_angle_error (docs.research.geometry-operator-lab.test_m3.ErrataV13) ... FAIL
+test_e6_unknown_seam_comes_after_unknown_sheet_and_before_any_o2_insertion (docs.research.geometry-operator-lab.test_m3.ErrataV13) ... test_exact_part_faces_are_sorted_by_ring_not_by_o2_face_id_regression_mutant_43 (docs.research.geometry-operator-lab.test_m3.ErrataV13) ... ok
+test_root_checks_precede_every_seam_check_regression_mutant_32 (docs.research.geometry-operator-lab.test_m3.ErrataV13) ... ok
+test_s2_pairs_interval_i_with_the_partners_reversed_interval_regression_mutant_15 (docs.research.geometry-operator-lab.test_m3.ErrataV13) ... ok
+
+== new tests passing on 072e65b (test gaps the review found; the implementation already behaves) ==
+test_e5_valid_sheets_in_any_outline_rotation_and_orientation_are_still_accepted
+test_s2_pairs_interval_i_with_the_partners_reversed_interval_regression_mutant_15
+test_root_checks_precede_every_seam_check_regression_mutant_32
+test_compose_gap_beyond_1e9_with_an_empty_source_is_malformed_not_out_of_bounds_regression_mutant_34
+test_exact_part_faces_are_sorted_by_ring_not_by_o2_face_id_regression_mutant_43
+test_an_empty_compose_plan_takes_the_defaults_regression_mutant_56
+
+== new tests failing on 072e65b (implementation defects E1-E6) ==
+test_e1_an_open_seam_reports_null_dihedrals_and_is_not_locally_dissolvable
+test_e1_y6_with_d2_at_plus_90_reports_null_on_the_open_d3_regression_erratum_e1
+test_e2_an_unjudged_closing_rotation_off_by_30_degrees_is_not_verified_not_open_regression_mutants_38_55
+test_e2_an_unjudged_closing_rotation_that_fits_is_not_verified_not_closed_regression_mutants_38_55
+test_e2_an_unjudged_closing_seam_with_a_positional_gap_is_open
+test_e3_duplicate_seam_is_reported_naming_s12_whichever_copy_comes_first
+test_e4_duplicate_plan_angle_entries_are_malformed_before_o1_chart_and_unknown_sheet_checks
+test_e5_remap_boundary_returns_malformed_input_for_either_invalid_argument
+test_e5_sheet_boundary_returns_malformed_input_for_invalid_sheet_values
+test_e6_an_override_naming_no_generated_seam_is_unknown_seam
+test_e6_an_override_of_a_generated_seam_is_declared_and_opens_the_cycle_by_its_angle_error
+test_e6_unknown_seam_comes_after_unknown_sheet_and_before_any_o2_insertion
+
+== earlier tests failing on 072e65b: E1 only (the helper now compares the measured dihedral of an open seam with null, contract 17) ==
+test_h6b_crease_at_20_degrees_opens_the_closing_seam_by_12_sin_10_and_20_degrees
+test_y2c_flat_corner_is_open_with_root2_and_90_degrees_on_s23
+test_y3b_one_crease_at_minus_80_opens_the_tube_by_4_sin_5_and_10_degrees
+test_y4a_equal_lengths_bent_against_straight_is_an_open_tree_seam_at_2_root2
+test_y4a_gap_of_2828428_q_closes_and_2828427_q_stays_open
+test_y4c_bent_against_bent_is_open_at_4_l_regression_review_finding_1
+test_y5_collinear_closing_seam_passes_position_and_fails_rotation_by_30_degrees
+test_y7c_sign_flipped_dihedrals_are_open_with_a_half_turn
+
+== failure entries (header, first exception line) ==
+ERROR: test_e5_remap_boundary_returns_malformed_input_for_either_invalid_argument [repeated_vertex_with_crease]
+    ZeroDivisionError: Fraction(0, 0)
+ERROR: test_e5_remap_boundary_returns_malformed_input_for_either_invalid_argument [repeated_vertex_with_crease]
+    ZeroDivisionError: Fraction(0, 0)
+ERROR: test_e5_remap_boundary_returns_malformed_input_for_either_invalid_argument [repeated_vertex_with_crease]
+    ZeroDivisionError: Fraction(0, 0)
+ERROR: test_e5_sheet_boundary_returns_malformed_input_for_invalid_sheet_values [repeated_vertex_with_crease]
+    ZeroDivisionError: Fraction(0, 0)
+FAIL: test_h6b_crease_at_20_degrees_opens_the_closing_seam_by_12_sin_10_and_20_degrees
+    AssertionError: -86.23304617327814 is not None : lateral:band:0:4000000:0:1|band:0:4000000:1:0
+FAIL: test_e1_an_open_seam_reports_null_dihedrals_and_is_not_locally_dissolvable
+    AssertionError: True is not False : s2
+FAIL: test_e1_y6_with_d2_at_plus_90_reports_null_on_the_open_d3_regression_erratum_e1
+    AssertionError: -69.81213437921724 is not None : d3
+FAIL: test_e2_an_unjudged_closing_rotation_off_by_30_degrees_is_not_verified_not_open_regression_mutants_38_55
+    AssertionError: Lists differ: [-90.0, -90.0] != [None, None]
+FAIL: test_e2_an_unjudged_closing_rotation_that_fits_is_not_verified_not_closed_regression_mutants_38_55
+    AssertionError: Tuples differ: ('closed', 'closed') != ('not-verified', 'not-verified')
+FAIL: test_e2_an_unjudged_closing_seam_with_a_positional_gap_is_open
+    AssertionError: Lists differ: [-90.0, -90.0] != [None, None]
+FAIL: test_e3_duplicate_seam_is_reported_naming_s12_whichever_copy_comes_first
+    AssertionError: 'invalid-boundary-id' != 'duplicate-seam'
+FAIL: test_e4_duplicate_plan_angle_entries_are_malformed_before_o1_chart_and_unknown_sheet_checks [h8a_not_admissible]
+    AssertionError: 'chart-not-admissible' != 'malformed-input'
+FAIL: test_e4_duplicate_plan_angle_entries_are_malformed_before_o1_chart_and_unknown_sheet_checks [tilted_h2prime]
+    AssertionError: 'operator-rejected' != 'malformed-input'
+FAIL: test_e4_duplicate_plan_angle_entries_are_malformed_before_o1_chart_and_unknown_sheet_checks [unknown_sheet]
+    AssertionError: 'unknown-sheet' != 'malformed-input'
+FAIL: test_e5_remap_boundary_returns_malformed_input_for_either_invalid_argument [crease_endpoint_off_the_boundary]
+    AssertionError: expected an error, got ok
+FAIL: test_e5_remap_boundary_returns_malformed_input_for_either_invalid_argument [crease_endpoint_off_the_boundary]
+    AssertionError: 'not-a-refinement' != 'malformed-input'
+FAIL: test_e5_remap_boundary_returns_malformed_input_for_either_invalid_argument [crease_endpoint_off_the_boundary]
+    AssertionError: expected an error, got ok
+FAIL: test_e5_remap_boundary_returns_malformed_input_for_either_invalid_argument [repeated_vertex]
+    AssertionError: 'not-a-refinement' != 'malformed-input'
+FAIL: test_e5_remap_boundary_returns_malformed_input_for_either_invalid_argument [repeated_vertex]
+    AssertionError: 'not-a-refinement' != 'malformed-input'
+FAIL: test_e5_remap_boundary_returns_malformed_input_for_either_invalid_argument [repeated_vertex]
+    AssertionError: expected an error, got ok
+FAIL: test_e5_sheet_boundary_returns_malformed_input_for_invalid_sheet_values [crease_endpoint_off_the_boundary]
+    AssertionError: expected an error, got ok
+FAIL: test_e5_sheet_boundary_returns_malformed_input_for_invalid_sheet_values [repeated_vertex]
+    AssertionError: expected an error, got ok
+FAIL: test_e6_an_override_naming_no_generated_seam_is_unknown_seam
+    AssertionError: expected an error, got ok
+FAIL: test_e6_an_override_of_a_generated_seam_is_declared_and_opens_the_cycle_by_its_angle_error
+    AssertionError: -68.89980397590698 is not None : lateral:band:0:4000000:0:1|band:0:4000000:1:0
+FAIL: test_e6_unknown_seam_comes_after_unknown_sheet_and_before_any_o2_insertion [before_o2_insertion]
+    AssertionError: 'operator-rejected' != 'unknown-seam'
+FAIL: test_y2c_flat_corner_is_open_with_root2_and_90_degrees_on_s23
+    AssertionError: -0.0 is not None : s23
+FAIL: test_y3b_one_crease_at_minus_80_opens_the_tube_by_4_sin_5_and_10_degrees
+    AssertionError: -100.00000000000001 is not None : self
+FAIL: test_y4a_equal_lengths_bent_against_straight_is_an_open_tree_seam_at_2_root2
+    AssertionError: -0.0 is not None : s
+FAIL: test_y4a_gap_of_2828428_q_closes_and_2828427_q_stays_open
+    AssertionError: -0.0 is not None : s
+FAIL: test_y4c_bent_against_bent_is_open_at_4_l_regression_review_finding_1
+    AssertionError: -0.0 is not None : s
+FAIL: test_y5_collinear_closing_seam_passes_position_and_fails_rotation_by_30_degrees
+    AssertionError: -90.0 is not None : s23
+FAIL: test_y7c_sign_flipped_dihedrals_are_open_with_a_half_turn
+    AssertionError: 90.0 is not None : s23
+
+Ran 120 tests in 45.571s
+FAILED (failures=28, errors=4)

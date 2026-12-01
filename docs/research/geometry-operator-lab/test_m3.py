@@ -224,7 +224,10 @@ def check_against_oracle(test, inp, res, oracle=None):
         test.assertEqual(r["declared_dihedral"], given[sid]["dihedral"], sid)
         test.assertEqual(len(r["measured_dihedral"]), len(os_["measured"]), sid)
         for got, want in zip(r["measured_dihedral"], os_["measured"]):
-            test.assertLessEqual(abs(got - want), os_["depth_sum"] * ROT_STEP, sid)
+            if want is None:
+                test.assertIsNone(got, sid)
+            else:
+                test.assertLessEqual(abs(got - want), os_["depth_sum"] * ROT_STEP, sid)
     test.assertEqual(rep["closure"], o["closure"])
     for uid, g in o["placements"].items():
         f = placement(res, uid)
@@ -1533,6 +1536,160 @@ class OracleClosedForms(unittest.TestCase):
         codes = {orc.classify_assembly(p7_case(rng, i)) for i in range(300)}
         self.assertLessEqual({"stale-boundary-id", "invalid-boundary-id", "chain-order", "chain-discontinuous",
                               "boundary-reused", "count-mismatch", "length-mismatch"}, codes)
+
+
+# ================================================================== contract v1.3 errata E1-E6 and the final review's mutation survivors
+
+def v13(path):
+    return fx("v1_3." + path)
+
+
+class ErrataV13(unittest.TestCase):
+    """Contract section 17 (v1.3, frozen at c520b1d). Expected values from the contract only."""
+
+    def check_seams(self, f, res):
+        sr = seam_report(res)
+        self.assertEqual(res["report"]["closure"], f["closure"])
+        for sid, want in f["seams"].items():
+            r = sr[sid]
+            self.assertEqual(seam_exact(res)[sid]["kind"], want["kind"], sid)
+            self.assertEqual(r["verdict"], want["verdict"], sid)
+            self.assertIs(r["locally_dissolvable"], want["locally_dissolvable"], sid)
+            if "measured_dihedral_deg" in want:
+                self.assertEqual(len(r["measured_dihedral"]), len(want["measured_dihedral_deg"]), sid)
+                for got, w in zip(r["measured_dihedral"], want["measured_dihedral_deg"]):
+                    if w is None:
+                        self.assertIsNone(got, sid)
+                    else:
+                        self.assertLessEqual(abs(got - w["value"]), ANGLE_BAND, sid)
+            if want["verdict"] != "closed":
+                self.assertEqual(r["measured_dihedral"], [None] * len(r["measured_dihedral"]), sid)
+
+    def test_e1_an_open_seam_reports_null_dihedrals_and_is_not_locally_dissolvable(self):
+        f = v13("E1.two_squares")
+        res = ok(assemble(self, f["input"]))
+        self.check_seams(f, res)
+        r = seam_report(res)["s2"]
+        self.assertLessEqual(abs(r["r_pos"] - f["seams"]["s2"]["r_pos_L"]["value"]), r["tol_pos"])
+        check_against_oracle(self, f["input"], res)
+
+    def test_e1_y6_with_d2_at_plus_90_reports_null_on_the_open_d3_regression_erratum_e1(self):
+        f = v13("E1.y6_d2_plus_90")
+        res = ok(assemble(self, f["input"]))
+        self.check_seams(f, res)
+        check_against_oracle(self, f["input"], res)
+
+    def check_corner(self, key):
+        f = v13("E2." + key)
+        res = ok(assemble(self, f["input"]))
+        r = seam_report(res)[f["closing_seam"]]
+        self.assertEqual(seam_exact(res)[f["closing_seam"]]["kind"], "closing")
+        self.assertLess(v13("E2.anchor_L")["value"], 1e-3 * r["M_e"])
+        self.assertLessEqual(abs(r["M_e"] - v13("E2.M_e")["value"]), 1e-9 * v13("E2.M_e")["value"])
+        self.assertEqual((r["verdict"], res["report"]["closure"]), (f["verdict"], f["closure"]))
+        self.assertEqual(r["measured_dihedral"], [None, None])
+        self.assertIs(r["locally_dissolvable"], False)
+        if f["verdict"] == "not-verified":
+            self.assertLessEqual(r["r_pos"], r["tol_pos"])
+        else:
+            self.assertGreater(r["r_pos"], r["tol_pos"])
+        check_against_oracle(self, f["input"], res)
+
+    def test_e2_an_unjudged_closing_rotation_that_fits_is_not_verified_not_closed_regression_mutants_38_55(self):
+        self.check_corner("corner_minus_90")
+
+    def test_e2_an_unjudged_closing_rotation_off_by_30_degrees_is_not_verified_not_open_regression_mutants_38_55(self):
+        self.check_corner("corner_minus_60")
+
+    def test_e2_an_unjudged_closing_seam_with_a_positional_gap_is_open(self):
+        self.check_corner("corner_s12_minus_80")
+
+    def test_e3_duplicate_seam_is_reported_naming_s12_whichever_copy_comes_first(self):
+        f = v13("E3")
+        for key in ("copy_first", "copy_last"):
+            res = assemble(self, f[key]["input"])
+            assert_code(self, res, f)
+            self.assertIn(f["seam"], json.dumps(error(res)["detail"]), key)
+        res = assemble(self, FX["controls"]["duplicate_seam"]["input"])
+        self.assertIn("s23", json.dumps(error(res)["detail"]))
+
+    def test_e4_duplicate_plan_angle_entries_are_malformed_before_o1_chart_and_unknown_sheet_checks(self):
+        f = v13("E4")
+        for key in ("h8a_not_admissible", "tilted_h2prime", "unknown_sheet", "real_crease"):
+            with self.subTest(key):
+                assert_code(self, compose(self, f[key]["stations"], f[key]["plan"]), f)
+
+    def test_e5_sheet_boundary_returns_malformed_input_for_invalid_sheet_values(self):
+        f = v13("E5")
+        for key, sheet in sorted(f["malformed"].items()):
+            with self.subTest(key):
+                assert_code(self, run(self, m3.sheet_boundary, "S", sheet), f)
+
+    def test_e5_remap_boundary_returns_malformed_input_for_either_invalid_argument(self):
+        f = v13("E5")
+        for key, sheet in sorted(f["malformed"].items()):
+            for args in ((sheet, f["valid"]), (f["valid"], sheet), (sheet, sheet)):
+                with self.subTest(key):
+                    assert_code(self, run(self, m3.remap_boundary, "S", *args), f)
+
+    def test_e5_valid_sheets_in_any_outline_rotation_and_orientation_are_still_accepted(self):
+        f = v13("E5")
+        want = orc.interval_ids("S", *bi_of(f["valid"]))
+        self.assertEqual(ok(run(self, m3.sheet_boundary, "S", f["valid"]))["intervals"], want)
+        self.assertEqual(ok(run(self, m3.sheet_boundary, "S", f["valid_rotated_and_reversed_outline"]))["intervals"], want)
+        res = ok(run(self, m3.remap_boundary, "S", f["valid_rotated_and_reversed_outline"], f["valid"]))
+        self.assertEqual((id_set(res["kept"]), res["split"]), (id_set(want), []))
+
+    def test_e6_an_override_naming_no_generated_seam_is_unknown_seam(self):
+        f = v13("E6.unknown_seam")
+        assert_code(self, compose(self, f["stations"], f["plan"]), f)
+
+    def test_e6_unknown_seam_comes_after_unknown_sheet_and_before_any_o2_insertion(self):
+        for key in ("unknown_sheet_first", "before_o2_insertion"):
+            f = v13("E6." + key)
+            with self.subTest(key):
+                assert_code(self, compose(self, f["stations"], f["plan"]), f)
+
+    def test_e6_an_override_of_a_generated_seam_is_declared_and_opens_the_cycle_by_its_angle_error(self):
+        f = v13("E6.valid_override")
+        res = ok(compose(self, f["stations"], f["plan"]))
+        check_compose_against_oracle(self, f["stations"], f["plan"], res)
+        r = seam_report(res)[f["seam"]]
+        self.assertEqual((r["declared_dihedral"], res["report"]["closure"]), (f["declared_deg"], f["closure"]))
+        self.assertEqual(seam_exact(res)[f["seam"]]["kind"], "closing")
+        self.assertLessEqual(r["r_pos"], r["tol_pos"])
+        self.assertLessEqual(abs(r["r_rot"] - f["r_rot_deg"]["value"]), ANGLE_BAND)
+
+    def test_s2_pairs_interval_i_with_the_partners_reversed_interval_regression_mutant_15(self):
+        f = v13("survivors.a_s2_pairing")
+        res = assemble(self, f["input"])
+        assert_code(self, res, f)
+        self.assertIn(f["seam"], json.dumps(error(res)["detail"]))
+
+    def test_root_checks_precede_every_seam_check_regression_mutant_32(self):
+        for key in ("b_root_before_seams_improper", "b_root_before_seams_unknown"):
+            f = v13("survivors." + key)
+            with self.subTest(key):
+                assert_code(self, assemble(self, f["input"]), f)
+
+    def test_compose_gap_beyond_1e9_with_an_empty_source_is_malformed_not_out_of_bounds_regression_mutant_34(self):
+        f = v13("survivors.c_compose_gap_with_empty_source")
+        assert_code(self, compose(self, f["stations"], f["plan"]), f)
+
+    def test_exact_part_faces_are_sorted_by_ring_not_by_o2_face_id_regression_mutant_43(self):
+        f = v13("survivors.f_faces_in_ring_order")
+        res = ok(assemble(self, f["input"]))
+        sheet = [s for s in res["assembly"]["sheets"] if s["uid"] == f["sheet"]][0]
+        self.assertEqual([[orc.point(p) for p in ring] for ring in sheet["faces"]],
+                         [[orc.point(p) for p in ring] for ring in f["faces"]])
+        check_against_oracle(self, f["input"], res)
+
+    def test_an_empty_compose_plan_takes_the_defaults_regression_mutant_56(self):
+        f = v13("survivors.g_plan_defaults")
+        res = ok(compose(self, f["stations"], f["plan"]))
+        self.assertEqual([s["uid"] for s in res["assembly"]["sheets"]], f["sheets"])
+        self.assertEqual((len(seam_exact(res)), res["report"]["closure"]), (f["seams"], f["closure"]))
+        check_compose_against_oracle(self, f["stations"], f["plan"], res)
 
 
 # ================================================================== oracle independence
