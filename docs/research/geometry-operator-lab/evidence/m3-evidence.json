@@ -675,6 +675,89 @@
    },
    "seams": 4,
    "sheets": 4
+  },
+  "v1_3_review2.G1_gap_term_of_tol_rot.closed": {
+   "chi": 1,
+   "digest": "c4bbbcfae1e86f23371d3cd6e4e6a64a5b6fea23815a0c3f98d87cbecc84bda2",
+   "edges": {
+    "creases": 0,
+    "free": 3,
+    "seam_pairs": 3
+   },
+   "seams": 3,
+   "sheets": 3
+  },
+  "v1_3_review2.G1_gap_term_of_tol_rot.open": {
+   "chi": 1,
+   "digest": "d43dbd361bad88e5260de580ed015aa9fc9ba28286f6f6aa861afda0b66e43de",
+   "edges": {
+    "creases": 0,
+    "free": 3,
+    "seam_pairs": 3
+   },
+   "seams": 3,
+   "sheets": 3
+  },
+  "v1_3_review2.G2_compose_passes_the_gap": {
+   "chi": 0,
+   "digest": "2565fa7312ad34df38f788cef74df8b13e8de6e2f1528e5f35885c992e51ba76",
+   "edges": {
+    "creases": 0,
+    "free": 8,
+    "seam_pairs": 4
+   },
+   "seams": 4,
+   "sheets": 4
+  },
+  "v1_3_review2.R1_judged_boundary": {
+   "chi": 1,
+   "digest": "d5af7e366b84e55dbb27a952eb4f9f7f1482dde5123432c5f37fde67451b40ea",
+   "edges": {
+    "creases": 2,
+    "free": 5,
+    "seam_pairs": 4
+   },
+   "seams": 3,
+   "sheets": 3
+  },
+  "v1_3_review2.R2_smallest_duplicate": {
+   "code": "duplicate-seam"
+  },
+  "v1_3_review2.R3_angle_key_has_the_sheet": {
+   "chi": 0,
+   "digest": "9ed1ed6bac926c9680f6ac1d5eb0d28fa5356ecba0879b428a1114cca06c2984",
+   "edges": {
+    "creases": 2,
+    "free": 12,
+    "seam_pairs": 4
+   },
+   "seams": 4,
+   "sheets": 4
+  },
+  "v1_3_review2.R4_angle_key_is_sorted": {
+   "code": "malformed-input"
+  },
+  "v1_3_review2.R5_override_every_seam_kind.cap": {
+   "chi": 2,
+   "digest": "84a64e5992e39196ecd7e25c6bea59128dac5ac3ee558432adddead47314ac62",
+   "edges": {
+    "creases": 0,
+    "free": 0,
+    "seam_pairs": 12
+   },
+   "seams": 12,
+   "sheets": 6
+  },
+  "v1_3_review2.R5_override_every_seam_kind.ring": {
+   "chi": 0,
+   "digest": "a3b9170dc7a6e864a94e09a9976bdce16028700890076725be1dc75baa59dfd3",
+   "edges": {
+    "creases": 0,
+    "free": 8,
+    "seam_pairs": 12
+   },
+   "seams": 12,
+   "sheets": 8
   }
  },
  "float": {
@@ -898,6 +981,45 @@
    "v1_3.survivors.g_plan_defaults": {
     "closure": "closed",
     "worst_closed_r_pos_over_tau": 2.6985259836551605e-07
+   },
+   "v1_3_review2.G1_gap_term_of_tol_rot.closed": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 0.0
+   },
+   "v1_3_review2.G1_gap_term_of_tol_rot.open": {
+    "closure": "open",
+    "open_seams": {
+     "s23": {
+      "r_pos_L": 8.659560562354933e-17,
+      "r_rot_deg": 30.00000000000001
+     }
+    },
+    "worst_closed_r_pos_over_tau": 0.0
+   },
+   "v1_3_review2.G2_compose_passes_the_gap": {
+    "closure": "closed"
+   },
+   "v1_3_review2.R1_judged_boundary": {
+    "closure": "open",
+    "open_seams": {
+     "s23": {
+      "r_pos_L": 8.659560562354933e-14,
+      "r_rot_deg": 30.00000000000001
+     }
+    },
+    "worst_closed_r_pos_over_tau": 0.0
+   },
+   "v1_3_review2.R3_angle_key_has_the_sheet": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 2.6985259836551605e-07
+   },
+   "v1_3_review2.R5_override_every_seam_kind.cap": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 2.509338014458616e-07
+   },
+   "v1_3_review2.R5_override_every_seam_kind.ring": {
+    "closure": "closed",
+    "worst_closed_r_pos_over_tau": 3.542606364781278e-07
    }
   },
   "worst_closed_r_pos_over_tau": {
@@ -906,11 +1028,11 @@
   }
  },
  "script_sha256": {
-  "m3-fixtures.json": "2b493a77b4854ca3c747a2fcc5592dd79846bd3a543df32e7d865a1430742ae0",
+  "m3-fixtures.json": "dce6571d9d80de60172e834f6c343e885d48892805a5281122644d18aa1123b6",
   "m3.py": "5e8f0e1a91c08e503a69022d6a4f85c276cfcb9ed2e7e00d261ebc115b18628e",
   "oracles_m3.py": "c61369d0aef56bccd5948d7052a956593eb68f5d2ed8349bf0ecc60ae8ee5a40",
   "run_evidence_m3.py": "5dd9f7f0751dac4e2ae66138284ac27e707035323898042ef9a15d9a1b27044e",
-  "test_m3.py": "58480944951818892df419caac0d3d5048cfc2e124aa2aaf55a78457016c544c"
+  "test_m3.py": "45ba3cb3aee2305bb4f1fe0760771f0938eaf58b5b284d1ceb5fba452132b6bd"
  },
  "timing": {
   "conditions": {
@@ -924,35 +1046,35 @@
    {
     "closure": "closed",
     "k": 4,
-    "median_ms": 1.72,
+    "median_ms": 1.64,
     "r_pos_over_tau": 1.6783507063882085e-07,
     "r_rot_deg": 1.403341859706975e-14
    },
    {
     "closure": "closed",
     "k": 8,
-    "median_ms": 3.75,
+    "median_ms": 3.67,
     "r_pos_over_tau": 2.496533093275311e-07,
     "r_rot_deg": 3.81666561775622e-14
    },
    {
     "closure": "closed",
     "k": 16,
-    "median_ms": 9.58,
+    "median_ms": 9.26,
     "r_pos_over_tau": 2.474133348278567e-07,
     "r_rot_deg": 3.1805546814635168e-15
    },
    {
     "closure": "closed",
     "k": 32,
-    "median_ms": 27.72,
+    "median_ms": 27.83,
     "r_pos_over_tau": 1.0490152151404623e-06,
     "r_rot_deg": 3.1805546814635168e-15
    },
    {
     "closure": "closed",
     "k": 64,
-    "median_ms": 92.1,
+    "median_ms": 91.85,
     "r_pos_over_tau": 1.6187577586614943e-06,
     "r_rot_deg": 0.0
    }
@@ -960,7 +1082,7 @@
   "zigzag_chain_compose_o1": [
    {
     "closure": "closed",
-    "median_ms": 2.53,
+    "median_ms": 2.49,
     "seam_segments": 4,
     "sheets": 4,
     "stations": 2,
@@ -968,7 +1090,7 @@
    },
    {
     "closure": "closed",
-    "median_ms": 9.01,
+    "median_ms": 8.86,
     "seam_segments": 20,
     "sheets": 12,
     "stations": 4,
@@ -976,7 +1098,7 @@
    },
    {
     "closure": "closed",
-    "median_ms": 22.07,
+    "median_ms": 21.85,
     "seam_segments": 52,
     "sheets": 28,
     "stations": 8,
@@ -984,7 +1106,7 @@
    },
    {
     "closure": "closed",
-    "median_ms": 48.76,
+    "median_ms": 48.06,
     "seam_segments": 116,
     "sheets": 60,
     "stations": 16,
@@ -992,7 +1114,7 @@
    },
    {
     "closure": "closed",
-    "median_ms": 102.4,
+    "median_ms": 106.68,
     "seam_segments": 244,
     "sheets": 124,
     "stations": 32,
@@ -1000,13 +1122,13 @@
    },
    {
     "closure": "closed",
-    "median_ms": 231.95,
+    "median_ms": 222.46,
     "seam_segments": 500,
     "sheets": 252,
     "stations": 64,
     "worst_r_pos_over_tau": 4.5364890452709313e-07
    }
   ],
-  "zigzag_exponent_segments_8_to_64_stations": 1.0344134128347862
+  "zigzag_exponent_segments_8_to_64_stations": 1.0295971421982197
  }
 }

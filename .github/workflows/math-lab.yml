@@ -36,10 +36,10 @@ jobs:
         # interpreter. Only exact outputs are compared across them; floats are checked against bands.
         python: ["3.9", "3.12"]
     env:
-      # 212 = 92 (O1 v1.1 28, O2 41, O1 v2 23; unchanged) + 120 (M3: 102 at the red commit d7345fb, 18 added
-      # for contract v1.3 errata E1-E6 and the final review's mutation survivors). The diagnostics stay 13: the
-      # D-14 regression test replaced the invalid asymmetric-bound test one for one.
-      LAB_TESTS: "212"
+      # 219 = 92 (O1 v1.1 28, O2 41, O1 v2 23; unchanged) + 127 (M3: 102 at the red commit d7345fb, 18 added for
+      # contract v1.3 errata E1-E6 and the final review's mutation survivors, 7 added for the re-check's survivors).
+      # The diagnostics stay 13: the D-14 regression test replaced the invalid asymmetric-bound test one for one.
+      LAB_TESTS: "219"
       DIAGNOSTIC_TESTS: "13"
     steps:
       - uses: actions/checkout@v7
