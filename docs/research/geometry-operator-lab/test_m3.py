@@ -1692,6 +1692,83 @@ class ErrataV13(unittest.TestCase):
         check_compose_against_oracle(self, f["stations"], f["plan"], res)
 
 
+# ================================================================== the final reviewer's re-check of green2: survivors and unrun lines
+
+def rv2(path):
+    return fx("v1_3_review2." + path)
+
+
+class ReviewTwo(unittest.TestCase):
+    """Contract v1.3. Five surviving mutants (65, 66, 70, 72, 80) and two lines never run in the bounded re-check of
+    green2 (4f43038). Expected values from the contract only."""
+
+    def test_an_anchor_of_exactly_1e_3_m_e_is_judged_so_a_30_degree_hinge_error_is_open_regression_mutant_65(self):
+        f = rv2("R1_judged_boundary")
+        res = ok(assemble(self, f["input"]))
+        r = seam_report(res)[f["closing_seam"]]
+        self.assertEqual(seam_exact(res)[f["closing_seam"]]["kind"], "closing")
+        self.assertEqual(r["M_e"], f["M_e"]["value"])
+        self.assertEqual(1e-3 * r["M_e"], f["anchor_L"]["value"])
+        self.assertLessEqual(abs(r["r_rot"] - f["r_rot_deg"]["value"]), ANGLE_BAND)
+        self.assertEqual((r["verdict"], res["report"]["closure"]), (f["verdict"], f["closure"]))
+        check_against_oracle(self, f["input"], res)
+
+    def test_duplicate_seam_names_the_smallest_repeated_id_regression_mutant_66(self):
+        f = rv2("R2_smallest_duplicate")
+        res = assemble(self, f["input"])
+        assert_code(self, res, f)
+        detail = json.dumps(error(res)["detail"])
+        self.assertIn(f["seam"], detail)
+        self.assertNotIn(f["not_seam"], detail)
+
+    def test_the_same_crease_angle_in_two_sheets_is_not_a_duplicate_regression_mutant_70(self):
+        f = rv2("R3_angle_key_has_the_sheet")
+        res = ok(compose(self, f["stations"], f["plan"]))
+        self.assertEqual(res["report"]["closure"], f["closure"])
+        sheets = {s["uid"]: s for s in res["assembly"]["sheets"]}
+        for uid in f["sheets"]:
+            self.assertEqual(len(sheets[uid]["creases"]), 1, uid)
+        check_compose_against_oracle(self, f["stations"], f["plan"], res)
+
+    def test_angle_entries_with_swapped_endpoints_name_the_same_crease_and_are_malformed_regression_mutant_72(self):
+        f = rv2("R4_angle_key_is_sorted")
+        assert_code(self, compose(self, f["stations"], f["plan"]), f)
+
+    def test_dihedral_override_accepts_cap_and_ring_seam_ids_regression_mutant_80(self):
+        for key in ("cap", "ring"):
+            f = rv2("R5_override_every_seam_kind." + key)
+            with self.subTest(key):
+                res = ok(compose(self, f["stations"], f["plan"]))
+                self.assertEqual(declared(res, f["seam"]), f["plan"]["dihedral_override"][f["seam"]])
+                self.assertLessEqual(abs(declared(res, f["seam"]) - f["declared_deg"]["value"]), ANGLE_BAND)
+                self.assertEqual(res["report"]["closure"], f["closure"])
+                check_compose_against_oracle(self, f["stations"], f["plan"], res)
+
+    def test_a_gap_widens_tol_rot_by_2_asin_g_over_2l_so_517639_q_closes_y5_and_517637_q_does_not(self):
+        g1 = rv2("G1_gap_term_of_tol_rot")
+        for key in ("closed", "open"):
+            f = g1[key]
+            with self.subTest(key):
+                res = ok(assemble(self, f["input"]))
+                r = seam_report(res)[g1["closing_seam"]]
+                self.assertLessEqual(abs(r["r_rot"] - g1["r_rot_deg"]["value"]), 1e-9)
+                self.assertLessEqual(abs(r["tol_rot"] - f["tol_rot_deg"]["value"]), 1e-9)
+                self.assertEqual(seam_exact(res)[g1["closing_seam"]]["gap_tolerance_q"], f["g_q"])
+                self.assertEqual((r["verdict"], res["report"]["closure"]), (f["verdict"], f["closure"]))
+                check_against_oracle(self, f["input"], res)
+
+    def test_compose_puts_the_plans_gap_and_source_on_every_generated_seam(self):
+        f = rv2("G2_compose_passes_the_gap")
+        res = ok(compose(self, f["stations"], f["plan"]))
+        self.assertEqual(len(seam_exact(res)), f["seams"])
+        for sid, e in seam_exact(res).items():
+            self.assertEqual((e["gap_tolerance_q"], e["tolerance_source"]), (f["gap_tolerance_q"], f["tolerance_source"]), sid)
+        for e in res["assembly_input"]["seams"]:
+            self.assertEqual((e.get("gap_tolerance_q"), e.get("tolerance_source")), (f["gap_tolerance_q"], f["tolerance_source"]), e["id"])
+        self.assertEqual(res["report"]["closure"], f["closure"])
+        check_compose_against_oracle(self, f["stations"], f["plan"], res)
+
+
 # ================================================================== oracle independence
 
 class Independence(unittest.TestCase):
