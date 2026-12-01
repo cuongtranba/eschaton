@@ -1,5 +1,6 @@
 # Independent CI for the mathematical laboratory (owner decision "Lab CI", decision packet §0.4,
-# draft PR #14). It runs the committed standard-library unittest suites and the exact-evidence check.
+# draft PR #14; M3 added under D-13, packet section 0.5). It runs the committed standard-library unittest
+# suites and the exact-evidence check.
 # It is separate from ci.yml, which is unchanged: path filters here never skip the production checks.
 name: Math lab
 
@@ -35,7 +36,10 @@ jobs:
         # interpreter. Only exact outputs are compared across them; floats are checked against bands.
         python: ["3.9", "3.12"]
     env:
-      LAB_TESTS: "92"
+      # 212 = 92 (O1 v1.1 28, O2 41, O1 v2 23; unchanged) + 120 (M3: 102 at the red commit d7345fb, 18 added
+      # for contract v1.3 errata E1-E6 and the final review's mutation survivors). The diagnostics stay 13: the
+      # D-14 regression test replaced the invalid asymmetric-bound test one for one.
+      LAB_TESTS: "212"
       DIAGNOSTIC_TESTS: "13"
     steps:
       - uses: actions/checkout@v7
@@ -44,7 +48,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Interpreter
         run: python -c "import platform, sys; print(sys.version); print(platform.platform())"
-      - name: Geometry operator laboratory (O1 v1.1, O1 v2, O2)
+      - name: Geometry operator laboratory (O1 v1.1, O1 v2, O2, M3)
         shell: bash
         run: |
           set -euo pipefail
