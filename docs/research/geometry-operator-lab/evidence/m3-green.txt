@@ -1,0 +1,127 @@
+M3 green run: m3.py against the frozen red tests
+Contract: m3-seam-composition-contract.md v1.2 (frozen at 9e34106)
+Red commit: d7345fb (test_m3.py, m3-fixtures.json, oracles_m3.py, stub m3.py)
+Implementation: docs/research/geometry-operator-lab/m3.py (working tree on d7345fb, uncommitted at the time of this run)
+Interpreter: Python 3.9.6 (default, May 22 2026, 11:13:45)  [Clang 21.0.0 (clang-2100.1.1.101)]
+Platform: macOS-26.5.1-arm64-arm-64bit
+Commands (from the worktree root):
+  python3 -m unittest -v docs/research/geometry-operator-lab/test_m3.py
+  python3 -m unittest discover -s docs/research/geometry-operator-lab -p 'test_*.py'
+
+First full run of test_m3.py (first implementation, before any change):
+  Ran 102 tests in 19.427s; OK (102 passed, 0 failures, 0 errors)
+
+Final run of test_m3.py:
+  Ran 102 tests in 21.193s; OK (102 passed, 0 failures, 0 errors)
+
+Verbose status lines of the final run (102):
+test_a_300_gon_prism_with_302_admissible_sheets_is_out_of_bounds_in_assembles_order (docs.research.geometry-operator-lab.test_m3.Compositions) ... ok
+test_an_admissible_chart_beyond_1e9_q_is_operator_rejected_by_o2_regression_review_finding_8 (docs.research.geometry-operator-lab.test_m3.Compositions) ... ok
+test_composition_controls_return_their_codes_in_contract_8_order (docs.research.geometry-operator-lab.test_m3.Compositions) ... ok
+test_h1_box_closes_with_6_sheets_12_seams_at_minus_90_eight_corners_of_270_and_chi_2 (docs.research.geometry-operator-lab.test_m3.Compositions) ... ok
+test_h2_frustum_charts_dihedrals_totals_and_descartes_720 (docs.research.geometry-operator-lab.test_m3.Compositions) ... ok
+test_h2_prime_without_caps_is_four_sheets_four_seams_closed_with_chi_0 (docs.research.geometry-operator-lab.test_m3.Compositions) ... ok
+test_h3_waist_ring_seams_are_valley_at_acos_7_25_and_k_corners_total_483_855 (docs.research.geometry-operator-lab.test_m3.Compositions) ... ok
+test_h4_creases_on_the_dissolved_ring_line_stay_creases_and_make_two_interval_seams (docs.research.geometry-operator-lab.test_m3.Compositions) ... ok
+test_h4_on_path_ring_is_dissolved_and_the_exact_part_equals_the_single_band (docs.research.geometry-operator-lab.test_m3.Compositions) ... ok
+test_h5_mixed_ring_flat_y_seams_are_not_locally_dissolvable_and_k_corners_total_286_26 (docs.research.geometry-operator-lab.test_m3.Compositions) ... ok
+test_h6a_a_flat_crease_in_a_face_is_kept_and_splits_the_area_exactly_in_half (docs.research.geometry-operator-lab.test_m3.Compositions) ... ok
+test_h6b_crease_at_20_degrees_opens_the_closing_seam_by_12_sin_10_and_20_degrees (docs.research.geometry-operator-lab.test_m3.Compositions) ... ok
+test_h7_count_mismatch_names_the_first_failing_seam_by_id (docs.research.geometry-operator-lab.test_m3.Compositions) ... ok
+test_h7_matched_segmentation_closes_and_only_the_four_y_wall_cap_seams_have_two_intervals (docs.research.geometry-operator-lab.test_m3.Compositions) ... ok
+test_h7_one_sided_cap_crease_is_count_mismatch (docs.research.geometry-operator-lab.test_m3.Compositions) ... ok
+test_h8_rejections_return_their_codes (docs.research.geometry-operator-lab.test_m3.Compositions) ... ok
+test_h8g_a_face_with_an_integer_chart_other_than_the_m3_chart_is_chart_not_admissible_regression_review_finding_12 (docs.research.geometry-operator-lab.test_m3.Compositions) ... ok
+test_precedence_v_a_tilted_station_wins_over_a_non_admissible_face (docs.research.geometry-operator-lab.test_m3.Compositions) ... ok
+test_remap_that_loses_a_breakpoint_is_not_a_refinement (docs.research.geometry-operator-lab.test_m3.Identity) ... ok
+test_remap_to_another_outline_is_not_a_refinement (docs.research.geometry-operator-lab.test_m3.Identity) ... ok
+test_sheet_boundary_does_not_depend_on_outline_rotation_or_orientation (docs.research.geometry-operator-lab.test_m3.Identity) ... ok
+test_y1_a_seam_on_a_split_interval_is_stale_and_names_its_children (docs.research.geometry-operator-lab.test_m3.Identity) ... ok
+test_y1_a_union_never_current_is_stale_regression_review_finding_13 (docs.research.geometry-operator-lab.test_m3.Identity) ... ok
+test_y1_bottom_edge_intervals_are_two_thirds_then_thirds (docs.research.geometry-operator-lab.test_m3.Identity) ... ok
+test_y1_remap_keeps_the_far_interval_with_the_same_id_and_splits_the_crossed_one (docs.research.geometry-operator-lab.test_m3.Identity) ... ok
+test_y1_sheet_boundary_lists_every_interval_in_boundary_order_as_oracle_bi (docs.research.geometry-operator-lab.test_m3.Identity) ... ok
+test_y1_the_other_insertion_order_gives_the_same_interval_ids (docs.research.geometry-operator-lab.test_m3.Identity) ... ok
+test_oracles_m3_imports_none_of_m3_o1_o1v2_o2 (docs.research.geometry-operator-lab.test_m3.Independence) ... ok
+test_the_hull_oracle_used_by_op_imports_none_of_them_either (docs.research.geometry-operator-lab.test_m3.Independence) ... ok
+test_1025_seams_are_out_of_bounds (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_257_sheets_are_out_of_bounds_and_256_are_not_the_only_cause (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_a_1025_interval_chain_is_out_of_bounds (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_a_repeated_seam_id_is_duplicate_seam (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_a_repeated_uid_is_duplicate_sheet (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_an_angle_naming_no_crease_is_unknown_crease (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_an_unreached_sheet_is_disconnected_assembly (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_bounds_on_gap_translation_and_rotation_entries_are_out_of_bounds (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_every_assemble_control_returns_exactly_its_code_and_leaves_the_input_unchanged (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_malformed_inputs_are_malformed_input (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_o2_rejections_of_make_sheet_insertion_and_pose_are_operator_rejected_with_the_o2_cause (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_precedence_i_out_of_bounds_gap_wins_over_an_unknown_sheet (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_precedence_ii_stale_id_wins_over_count_mismatch_on_the_same_seam (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_precedence_iii_chain_order_wins_over_length_mismatch (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_precedence_iv_seams_are_checked_seam_major_in_id_order (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_reflection_and_non_orthogonal_root_rotation_are_improper_rotation (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_reversed_edge_wrong_sheet_and_non_edge_ids_are_invalid_boundary_id_regression_review_finding_16 (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_seam_theta_of_plus_and_minus_180_is_angle_out_of_range (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_unknown_root_and_unknown_seam_sheet_are_unknown_sheet (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_y7a_reflected_root_is_improper_rotation (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_y7b_two_interval_chain_against_boundary_order_is_chain_order_regression_review_finding_3 (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_y8a_a_fourth_seam_reusing_s12s_interval_is_boundary_reused (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_y8a_boundary_reused_names_seam_s4_in_its_detail (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_y8b_self_seam_with_the_same_interval_on_both_sides_is_boundary_reused (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_y8c_forward_chain_past_the_whole_loop_is_boundary_reused_regression_review_finding_4 (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_y8d_chain_with_a_gap_is_chain_discontinuous (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_y8e_empty_interval_is_invalid_boundary_id (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_y8f_endpoint_that_is_not_a_breakpoint_is_invalid_boundary_id (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_y9a_differing_subdivisions_are_count_mismatch (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_y9b_one_quantum_longer_edge_is_length_mismatch (docs.research.geometry-operator-lab.test_m3.NegativeControls) ... ok
+test_cf_charts_are_isometric_and_keep_the_outward_front (docs.research.geometry-operator-lab.test_m3.OracleClosedForms) ... ok
+test_cf_generated_bound_controls_have_exactly_one_cause (docs.research.geometry-operator-lab.test_m3.OracleClosedForms) ... ok
+test_cf_h7_first_failing_seam_is_the_minus_y_bottom_cap_seam (docs.research.geometry-operator-lab.test_m3.OracleClosedForms) ... ok
+test_cf_h8g_m3_chart_is_the_stated_non_integral_one (docs.research.geometry-operator-lab.test_m3.OracleClosedForms) ... ok
+test_cf_oracle_bi_reproduces_y1_intervals_remap_and_stale_children (docs.research.geometry-operator-lab.test_m3.OracleClosedForms) ... ok
+test_cf_oracle_classifies_every_well_formed_assemble_control_as_frozen (docs.research.geometry-operator-lab.test_m3.OracleClosedForms) ... ok
+test_cf_oracle_compositions_reproduce_h1_to_h7 (docs.research.geometry-operator-lab.test_m3.OracleClosedForms) ... ok
+test_cf_oracle_placements_reproduce_the_o1_vertices (docs.research.geometry-operator-lab.test_m3.OracleClosedForms) ... ok
+test_cf_oracle_rejects_h8_and_the_compose_controls_it_can_rederive (docs.research.geometry-operator-lab.test_m3.OracleClosedForms) ... ok
+test_cf_oracle_reproduces_y2 (docs.research.geometry-operator-lab.test_m3.OracleClosedForms) ... ok
+test_cf_oracle_reproduces_y3_tube_and_its_opening (docs.research.geometry-operator-lab.test_m3.OracleClosedForms) ... ok
+test_cf_oracle_reproduces_y4_y5_y6_and_y7c (docs.research.geometry-operator-lab.test_m3.OracleClosedForms) ... ok
+test_cf_p7_generator_reaches_every_seam_code (docs.research.geometry-operator-lab.test_m3.OracleClosedForms) ... ok
+test_cf_ring_kinds_on_path_for_h4_and_off_path_for_h3_and_h5 (docs.research.geometry-operator-lab.test_m3.OracleClosedForms) ... ok
+test_p1_random_insertions_keep_or_split_every_interval_id_exactly_as_oracle_bi (docs.research.geometry-operator-lab.test_m3.Properties) ... ok
+test_p2_fifty_random_permutations_keep_the_exact_part_and_the_verdicts (docs.research.geometry-operator-lab.test_m3.Properties) ... ok
+test_p2_sheet_order_seam_order_side_swap_and_outline_rotation_and_orientation_keep_the_exact_part (docs.research.geometry-operator-lab.test_m3.Properties) ... ok
+test_p2_station_order_and_vertex_rotation_do_not_change_the_composition (docs.research.geometry-operator-lab.test_m3.Properties) ... ok
+test_p3_the_digest_does_not_depend_on_the_hash_seed (docs.research.geometry-operator-lab.test_m3.Properties) ... ok
+test_p4_signed_permutation_roots_keep_every_verdict_and_residual_within_its_band (docs.research.geometry-operator-lab.test_m3.Properties) ... ok
+test_p5_zero_angle_compositions_reproduce_every_o1_vertex_within_d_plus_1_tau (docs.research.geometry-operator-lab.test_m3.Properties) ... ok
+test_p6_every_control_returns_only_its_code_and_leaves_its_input_unchanged (docs.research.geometry-operator-lab.test_m3.Properties) ... ok
+test_p7_three_hundred_seeded_corruptions_return_the_oracle_classification (docs.research.geometry-operator-lab.test_m3.Properties) ... ok
+test_digest_is_sha256_of_the_canonical_json_of_the_exact_part (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+test_rotation_denominators_above_1e9_are_accepted_regression_review_finding_7 (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+test_y2_declared_angles_do_not_enter_the_exact_part_or_the_digest (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+test_y2a_cube_corner_closes_with_tree_seams_s12_s31_and_closing_seam_s23 (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+test_y2a_has_one_interior_apex_of_270_degrees_three_boundary_corners_of_90_and_chi_1 (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+test_y2a_places_the_triangles_at_the_closed_form_coordinates (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+test_y2a_translated_by_1000_l_stays_judged_and_closed_regression_review_finding_5 (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+test_y2b_mirror_corner_with_fronts_inward_closes (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+test_y2c_flat_corner_is_open_with_root2_and_90_degrees_on_s23 (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+test_y3_every_commuting_insertion_order_gives_the_same_exact_part_regression_review_finding_2 (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+test_y3a_posed_faces_are_the_2_by_1_rectangles_of_f2 (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+test_y3a_tube_self_seam_closes_with_chi_0 (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+test_y3b_one_crease_at_minus_80_opens_the_tube_by_4_sin_5_and_10_degrees (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+test_y4a_equal_lengths_bent_against_straight_is_an_open_tree_seam_at_2_root2 (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+test_y4a_gap_of_2828428_q_closes_and_2828427_q_stays_open (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+test_y4b_crease_at_90_bends_the_straight_chain_and_closes_at_plus_90 (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+test_y4c_bent_against_bent_is_open_at_4_l_regression_review_finding_1 (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+test_y5_collinear_closing_seam_passes_position_and_fails_rotation_by_30_degrees (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+test_y6_flat_frame_closes_every_seam_locally_dissolvable_no_interior_class_chi_0 (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+test_y7c_sign_flipped_dihedrals_are_open_with_a_half_turn (docs.research.geometry-operator-lab.test_m3.SyntheticAssemblies) ... ok
+
+Full suite (discover):
+  Ran 194 tests in 55.786s; OK
+
+Hash-seed determinism, digest of the H3 composition's exact part (compose_o1(H3 stations, H3 plan)["assembly"]):
+  PYTHONHASHSEED=0      a3b9170dc7a6e864a94e09a9976bdce16028700890076725be1dc75baa59dfd3
+  PYTHONHASHSEED=12345  a3b9170dc7a6e864a94e09a9976bdce16028700890076725be1dc75baa59dfd3
+  equal: true
